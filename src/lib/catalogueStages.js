@@ -4,7 +4,7 @@ import { offerings } from '../data/catalogue.js';
 import { initialTargetId } from '../hooks/useRoute.js';
 
 /**
- * Builds the 231 offering cards a few at a time, so the page stays responsive while it starts.
+ * Builds the offering cards a few at a time, so the page stays responsive while it starts.
  * An address pointing into the page needs everything at once, and so does any jump: see
  * ensureCatalogue(), which every in-page link and scroll goes through.
  */

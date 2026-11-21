@@ -6,6 +6,8 @@ import {
   Radio, Receipt, RefreshCw, Rocket, Route, ScanLine, Search, ShieldAlert, ShieldCheck, ShoppingBag,
   Siren, Smartphone, Stethoscope, TrendingUp, UserRoundCog, Workflow,
   DatabaseBackup, Laptop, Palette, ServerCog, UserPlus, Users,
+  BadgeDollarSign, BookOpen, Calculator, ChartLine, CircleArrowUp, CloudUpload, Globe, GraduationCap, Handshake,
+  HardHat, Hospital, House, Landmark, Package, PiggyBank, ShoppingCart, Sparkles, Store, Truck, UtensilsCrossed, Warehouse,
 } from 'lucide-react';
 
 const registry = {
@@ -16,6 +18,8 @@ const registry = {
   Radio, Receipt, RefreshCw, Rocket, Route, ScanLine, Search, ShieldAlert, ShieldCheck, ShoppingBag,
   Siren, Smartphone, Stethoscope, TrendingUp, UserRoundCog, Workflow,
   DatabaseBackup, Laptop, Palette, ServerCog, UserPlus, Users,
+  BadgeDollarSign, BookOpen, Calculator, ChartLine, CircleArrowUp, CloudUpload, Globe, GraduationCap, Handshake,
+  HardHat, Hospital, House, Landmark, Package, PiggyBank, ShoppingCart, Sparkles, Store, Truck, UtensilsCrossed, Warehouse,
 };
 
 // Accepts "ShieldCheck" or "shield-check".

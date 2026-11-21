@@ -52,8 +52,8 @@ export const ecosystem = {
   link: { label: 'Explore platforms & relationships', href: '#family-5' },
   // `area` links each card to the matching service area in the catalogue.
   platforms: [
-    { name: 'Oracle NetSuite', caption: 'Cloud ERP', logo: null, area: 'family-5-area-2' },
-    { name: 'Odoo', caption: 'Business applications', logo: null, area: 'family-5-area-2' },
+    { name: 'Oracle NetSuite', caption: 'Cloud ERP', logo: null, area: 'family-5-area-5' },
+    { name: 'Odoo', caption: 'Business applications', logo: null, area: 'family-5-area-6' },
     { name: 'ERPNext', caption: 'Open-source ERP', logo: null, area: 'family-5-area-2' },
     { name: 'Reachware Studio', caption: 'iPaaS integration', logo: null, area: 'family-5-area-3' },
     { name: 'Salesforce', caption: 'Customer relationships', logo: null, area: 'family-1-area-4' },

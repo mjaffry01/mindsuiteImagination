@@ -9,8 +9,8 @@ import { useLanguage } from '../i18n/index.jsx';
 /** The offerings in a shared link (…/shared?o=12,45,88); unknown or repeated numbers are ignored. */
 function offeringsFromAddress() {
   const numbers = new URLSearchParams(location.search).get('o')?.split(',') ?? [];
-  const found = [...new Set(numbers)].map((n) => offeringById.get(`offering-${n.trim()}`)).filter(Boolean);
-  return found;
+  const found = numbers.map((n) => offeringById.get(`offering-${n.trim()}`)).filter(Boolean);
+  return [...new Set(found)]; // a merged offering's old and new numbers open it once
 }
 
 export default function SharedOfferings({ interests, onToggle, onAddMany, onOpenEnquiry }) {

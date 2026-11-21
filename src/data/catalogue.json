@@ -1881,22 +1881,52 @@
      {
       "id": "offering-157",
       "number": "OFFERING 157",
-      "name": "Business Process Discovery & Blueprint",
-      "definition": "Detailed discovery of current business processes and design of the intended future workflow. It connects activities, roles, data and controls into a blueprint that business owners can validate before system configuration begins.",
-      "scope": "Map current and future processes; define owners, requirements and exceptions.",
-      "deliverables": "Process maps; requirements backlog; fit-gap register; approved blueprint.",
-      "value": "Aligns the implementation around agreed business behavior.",
+      "name": "Business Process Discovery & Re-engineering",
+      "definition": "Discovery of how work really happens today, and redesign of key processes such as order-to-cash, procure-to-pay and record-to-report before they are built into the ERP. Business owners validate a simpler future workflow instead of automating old habits.",
+      "scope": "Map current processes, roles and controls; redesign target processes; align them with standard ERP features.",
+      "deliverables": "Current and target process maps; requirements backlog; fit-gap register; approved blueprint.",
+      "value": "Avoids paying to automate inefficiency and gets more value from the ERP from day one.",
       "icon": "Route"
      },
      {
       "id": "offering-158",
       "number": "OFFERING 158",
       "name": "ERP Platform Selection & Solution Design",
-      "definition": "Selection of an ERP platform and design of a solution that fits the organization's operating requirements. The service compares functional fit and constraints, then defines modules, data, integrations and access for the chosen direction.",
-      "scope": "Evaluate platforms; assess modules and licensing assumptions; design solution boundaries.",
-      "deliverables": "Selection matrix; solution blueprint; integration and data approach; rollout recommendations.",
-      "value": "Reduces mismatch between platform capabilities and business needs.",
+      "definition": "Vendor-neutral selection of the right ERP platform, from NetSuite, Odoo, Dynamics 365, ERPNext and others, followed by a solution design for the choice. Shortlisted vendors are compared on scripted demonstrations of your own processes, not their sales demos.",
+      "scope": "Define selection criteria; run scripted demos; compare fit, licensing and total cost; design solution boundaries.",
+      "deliverables": "Selection matrix; total-cost comparison; solution blueprint; integration and data approach.",
+      "value": "Prevents a costly wrong choice that is hard to undo later.",
       "icon": "Compass"
+     },
+     {
+      "id": "offering-232",
+      "number": "OFFERING 159",
+      "name": "ERP Consulting & Advisory",
+      "definition": "Senior ERP advice when you need it: strategy and roadmap, programme governance, second opinions on plans or vendors, and on-demand functional and technical expertise for hard problems. It works across all major platforms.",
+      "scope": "Review goals, systems and plans; advise on roadmap and governance; solve specific functional or technical questions.",
+      "deliverables": "Advisory notes; ERP roadmap; governance model; solution designs and recommendations.",
+      "value": "Gives leaders confidence in ERP decisions before money is spent.",
+      "icon": "Compass"
+     },
+     {
+      "id": "offering-233",
+      "number": "OFFERING 160",
+      "name": "ERP Implementation Assessment",
+      "definition": "Assessment of an ERP project before, during or after go-live against scope, quality, data, adoption and budget. It shows what is on track, what is at risk and what to fix first.",
+      "scope": "Review project artefacts, configuration and data; interview users; assess risks and gaps.",
+      "deliverables": "Assessment report; risk register; prioritized actions; leadership readout.",
+      "value": "Catches ERP project problems before they become expensive.",
+      "icon": "ClipboardCheck"
+     },
+     {
+      "id": "offering-234",
+      "number": "OFFERING 161",
+      "name": "Legacy ERP Modernization",
+      "definition": "Replacement or modernization of ageing, on-premise or heavily customized ERP systems. It plans the move, preserves needed history and reduces risk through phased migration.",
+      "scope": "Assess the legacy system and customizations; choose a target and approach; plan phased migration.",
+      "deliverables": "Modernization assessment; target architecture; migration roadmap; business case.",
+      "value": "Moves the business off unsupported ERP without disruption.",
+      "icon": "RefreshCw"
      }
     ]
    },
@@ -1909,7 +1939,7 @@
     "offerings": [
      {
       "id": "offering-159",
-      "number": "OFFERING 159",
+      "number": "OFFERING 162",
       "name": "ERP Configuration & Implementation",
       "definition": "Configuration and implementation of an ERP system around agreed business workflows. It establishes modules, records, access and approvals, with testing and handover defined for the selected entities and operating scope.",
       "scope": "Configure modules and master data; define roles and workflows; test business scenarios.",
@@ -1919,7 +1949,7 @@
      },
      {
       "id": "offering-160",
-      "number": "OFFERING 160",
+      "number": "OFFERING 163",
       "name": "ERP Customization & Extensions",
       "definition": "Development of ERP extensions where standard configuration cannot meet an agreed business requirement. The work evaluates upgrade implications and maintenance ownership so customization is deliberate rather than a default substitute for process design.",
       "scope": "Assess fit gap; design extension; implement scripts or components; test compatibility.",
@@ -1929,53 +1959,23 @@
      },
      {
       "id": "offering-161",
-      "number": "OFFERING 161",
-      "name": "Workflow Testing & User Acceptance",
-      "definition": "Validation that configured ERP workflows work end to end and can be accepted by business users. Testing includes ordinary transactions, exceptions, permissions and integration behavior against agreed acceptance criteria.",
-      "scope": "Define scenarios; prepare data; run tests; manage defects; obtain business acceptance.",
-      "deliverables": "Test cases; execution results; defect log; user acceptance record.",
-      "value": "Reduces operational surprises at go-live.",
+      "number": "OFFERING 164",
+      "name": "ERP Testing, QA & User Acceptance",
+      "definition": "End-to-end ERP testing before go-live and every release: functional, integration, regression, performance and user acceptance, automated where it pays back. Business users sign off on evidence, not hope.",
+      "scope": "Define test strategy and scenarios; prepare data; run manual and automated tests; manage defects to closure.",
+      "deliverables": "Test strategy; test cases and scripts; defect log; user acceptance record.",
+      "value": "Stops costly surprises reaching customers and the finance team.",
       "icon": "FlaskConical"
      },
      {
-      "id": "offering-162",
-      "number": "OFFERING 162",
-      "name": "NetSuite Order-to-Cash",
-      "definition": "Implementation or improvement of the order-to-cash workflow within a scoped NetSuite environment. It connects sales orders, fulfillment, invoicing and receipt processing while addressing exceptions and the relevant financial reconciliation requirements.",
-      "scope": "Map transaction flow; configure agreed steps; integrate interfaces; test reconciliation.",
-      "deliverables": "Configured workflow; transaction tests; exception procedures; user guidance.",
-      "value": "Improves traceability from customer order to receivable settlement.",
-      "icon": "Receipt"
-     },
-     {
-      "id": "offering-163",
-      "number": "OFFERING 163",
-      "name": "Odoo Sales, Inventory & Purchasing",
-      "definition": "Configuration of selected Odoo applications to connect sales, stock and purchasing workflows. The service defines how quotations, deliveries, replenishment and supplier transactions interact within the chosen edition, modules and business scope.",
-      "scope": "Map process; configure modules; define inventory and purchasing rules; test scenarios.",
-      "deliverables": "Configured workflow; module setup; transaction tests; role-based guidance.",
-      "value": "Improves coordination between customer demand and inventory supply.",
-      "icon": "Boxes"
-     },
-     {
       "id": "offering-164",
-      "number": "OFFERING 164",
+      "number": "OFFERING 165",
       "name": "ERPNext Manufacturing Flow",
       "definition": "Configuration of an ERPNext manufacturing workflow connecting materials, bills of materials, work orders and finished output. It aligns the selected production process with stock movements and the information needed by operations.",
       "scope": "Map production flow; configure items and bills; test material and work-order transactions.",
       "deliverables": "Manufacturing configuration; master-data structure; scenario tests; operator guidance.",
       "value": "Improves visibility of material requirements and production progress.",
       "icon": "Factory"
-     },
-     {
-      "id": "offering-165",
-      "number": "OFFERING 165",
-      "name": "Reachware iPaaS Integration",
-      "definition": "Implementation of agreed integration flows using Reachware as the integration platform. It connects selected business systems through explicit mappings, operational monitoring and exception handling, subject to available connectors and platform capabilities.",
-      "scope": "Confirm connectors; map records; build flows; test errors and ownership.",
-      "deliverables": "Integration flows; mapping specifications; monitoring setup; support runbook.",
-      "value": "Reduces manual movement of information across connected systems.",
-      "icon": "Cable"
      },
      {
       "id": "offering-166",
@@ -1990,6 +1990,344 @@
     ]
    },
    {
+    "id": "family-5-area-5",
+    "name": "NetSuite Services",
+    "short": "NetSuite",
+    "stage": "Implement & Connect",
+    "icon": "Cloud",
+    "offerings": [
+     {
+      "id": "offering-162",
+      "number": "OFFERING 167",
+      "name": "NetSuite Order-to-Cash",
+      "definition": "Implementation or improvement of the order-to-cash workflow within a scoped NetSuite environment. It connects sales orders, fulfillment, invoicing and receipt processing while addressing exceptions and the relevant financial reconciliation requirements.",
+      "scope": "Map transaction flow; configure agreed steps; integrate interfaces; test reconciliation.",
+      "deliverables": "Configured workflow; transaction tests; exception procedures; user guidance.",
+      "value": "Improves traceability from customer order to receivable settlement.",
+      "icon": "Receipt"
+     },
+     {
+      "id": "offering-235",
+      "number": "OFFERING 168",
+      "name": "NetSuite OneWorld Implementation",
+      "definition": "Implementation of NetSuite OneWorld for groups that run several subsidiaries, currencies and tax regimes in one account. It sets up the entity structure, intercompany flows and consolidation so each business reports locally and the group reports as one.",
+      "scope": "Design the subsidiary hierarchy; configure currencies, tax and intercompany rules; set up consolidation and elimination.",
+      "deliverables": "Configured OneWorld account; entity and intercompany design; consolidation test evidence; finance handover.",
+      "value": "Gives group finance one consolidated view without losing local statutory control.",
+      "icon": "Globe"
+     },
+     {
+      "id": "offering-236",
+      "number": "OFFERING 169",
+      "name": "NetSuite ERP Rescue & Recovery",
+      "definition": "Recovery of a NetSuite account or project that has stalled, gone over budget or failed to deliver what the business needs. It finds what went wrong, stabilizes daily operations and sets out a practical path back to a working system.",
+      "scope": "Assess configuration, customizations, data and open issues; fix critical blockers; agree a recovery plan with the business.",
+      "deliverables": "Rescue assessment; stabilization fixes; prioritized recovery roadmap; executive readout.",
+      "value": "Protects the investment already made and restores confidence in the system.",
+      "icon": "LifeBuoy"
+     },
+     {
+      "id": "offering-237",
+      "number": "OFFERING 170",
+      "name": "NetSuite SuiteCloud Development",
+      "definition": "Development on the SuiteCloud platform to extend NetSuite where standard features stop. It covers custom records, SuiteFlow workflows, SuiteTalk and REST integrations, and deployment through SuiteCloud projects.",
+      "scope": "Define requirements; build custom objects, workflows and integrations; deploy with version-controlled SuiteCloud projects.",
+      "deliverables": "Custom SuiteCloud components; technical design; deployment package; test evidence.",
+      "value": "Extends NetSuite safely while keeping it upgradeable.",
+      "icon": "CodeXml"
+     },
+     {
+      "id": "offering-238",
+      "number": "OFFERING 171",
+      "name": "SuiteScript Customization",
+      "definition": "SuiteScript 2.x development for business logic, validations, automation and custom user interfaces in NetSuite. Scripts are written, reviewed and governed so they stay fast, maintainable and within NetSuite usage limits.",
+      "scope": "Write user event, client, scheduled, map/reduce and Suitelet scripts; review existing scripts; tune governance usage.",
+      "deliverables": "Tested scripts; code documentation; deployment records; script inventory.",
+      "value": "Automates business rules that standard configuration cannot handle.",
+      "icon": "Braces"
+     },
+     {
+      "id": "offering-239",
+      "number": "OFFERING 172",
+      "name": "NetSuite SuiteCommerce",
+      "definition": "Implementation of SuiteCommerce or SuiteCommerce Advanced so online sales run on the same items, prices, stock and customers as NetSuite. Orders flow straight into fulfilment and finance without re-keying.",
+      "scope": "Set up the web store, themes and extensions; connect catalogue, pricing and inventory; test checkout and order flow.",
+      "deliverables": "Live SuiteCommerce site; theme and extension code; checkout test evidence; store operations guide.",
+      "value": "Unifies online and back-office sales on a single system.",
+      "icon": "ShoppingCart"
+     },
+     {
+      "id": "offering-240",
+      "number": "OFFERING 173",
+      "name": "NetSuite Financial Management",
+      "definition": "Configuration of NetSuite finance: general ledger, payables, receivables, fixed assets, revenue recognition and the period close. It aligns the chart of accounts, approvals and reports with how the finance team actually works.",
+      "scope": "Design the chart of accounts and segments; configure AP, AR, fixed assets and revenue rules; set up close and reporting.",
+      "deliverables": "Configured finance modules; chart of accounts; close checklist; financial report pack.",
+      "value": "Speeds up the close and improves trust in financial figures.",
+      "icon": "Landmark"
+     },
+     {
+      "id": "offering-241",
+      "number": "OFFERING 174",
+      "name": "NetSuite Planning & Budgeting (NSPB)",
+      "definition": "Implementation of NetSuite Planning and Budgeting for budgets, forecasts and scenario models connected to actuals in NetSuite. Finance plans by department, project or subsidiary and compares plan against actual without spreadsheets.",
+      "scope": "Design planning models and dimensions; connect NetSuite actuals; build budget, forecast and workforce templates.",
+      "deliverables": "Configured NSPB application; planning models; data integration; planner training.",
+      "value": "Replaces spreadsheet budgeting with connected, auditable plans.",
+      "icon": "PiggyBank"
+     },
+     {
+      "id": "offering-242",
+      "number": "OFFERING 175",
+      "name": "NetSuite WMS Implementation",
+      "definition": "Implementation of NetSuite WMS for receiving, putaway, picking, packing and cycle counts with mobile scanning. It brings bin-level accuracy and clear warehouse tasks to every shift.",
+      "scope": "Configure locations, bins and strategies; set up mobile devices and labels; test inbound and outbound flows.",
+      "deliverables": "Configured WMS; warehouse process maps; device and label setup; floor training.",
+      "value": "Raises inventory accuracy and order fulfilment speed.",
+      "icon": "Warehouse"
+     },
+     {
+      "id": "offering-243",
+      "number": "OFFERING 176",
+      "name": "NetSuite Manufacturing & Supply Chain",
+      "definition": "Configuration of NetSuite manufacturing and supply chain: bills of materials, routings, work orders, demand planning and procurement. Production and purchasing are planned from the same demand signal.",
+      "scope": "Set up items, BOMs and routings; configure work orders and planning; connect purchasing and supply rules.",
+      "deliverables": "Configured manufacturing modules; planning setup; production test scenarios; operating guide.",
+      "value": "Aligns production, purchasing and stock with real demand.",
+      "icon": "Factory"
+     },
+     {
+      "id": "offering-244",
+      "number": "OFFERING 177",
+      "name": "NetSuite Data Migration",
+      "definition": "Migration of master data, open transactions and history into NetSuite from legacy ERP, accounting packages or spreadsheets. Each load is mapped, cleansed, validated and reconciled before go-live.",
+      "scope": "Map source data to NetSuite records; cleanse and transform; run trial loads and reconcile balances.",
+      "deliverables": "Data mapping workbook; migration scripts or CSV templates; reconciliation reports; cutover plan.",
+      "value": "Starts NetSuite with clean, trusted data.",
+      "icon": "ArrowRightLeft"
+     },
+     {
+      "id": "offering-245",
+      "number": "OFFERING 178",
+      "name": "NetSuite Integration (Celigo, Boomi, MuleSoft)",
+      "definition": "Integration of NetSuite with CRM, commerce, banking, logistics and other systems using Celigo, Boomi, MuleSoft or native APIs. Flows are monitored, retried on error and documented.",
+      "scope": "Design integration flows; build them on the agreed platform; set up error handling and monitoring.",
+      "deliverables": "Working integrations; flow documentation; error-handling runbook; test evidence.",
+      "value": "Removes manual re-keying between NetSuite and other systems.",
+      "icon": "Cable"
+     },
+     {
+      "id": "offering-246",
+      "number": "OFFERING 179",
+      "name": "NetSuite Performance Optimization",
+      "definition": "Diagnosis and repair of a slow NetSuite account: heavy saved searches, inefficient scripts, overloaded workflows and bulky forms. Fixes are measured before and after.",
+      "scope": "Profile searches, scripts and workflows; tune or redesign the slowest; clean up unused objects.",
+      "deliverables": "Performance assessment; applied optimizations; before-and-after measurements; housekeeping guidelines.",
+      "value": "Gives users a faster, more responsive NetSuite.",
+      "icon": "Gauge"
+     },
+     {
+      "id": "offering-247",
+      "number": "OFFERING 180",
+      "name": "NetSuite Managed Services",
+      "definition": "Ongoing administration, support and enhancement of NetSuite under an agreed service level. A named team handles user requests, fixes, releases and small improvements each month.",
+      "scope": "Handle tickets and user administration; maintain scripts and integrations; deliver monthly enhancements.",
+      "deliverables": "Service level agreement; monthly service report; enhancement log; release notes.",
+      "value": "Keeps NetSuite healthy without a large in-house team.",
+      "icon": "Headset"
+     },
+     {
+      "id": "offering-248",
+      "number": "OFFERING 181",
+      "name": "NetSuite Licensing Advisory",
+      "definition": "Independent review of NetSuite editions, modules and user licences against real usage and planned growth. It identifies unused licences, missing capabilities and better options before renewal.",
+      "scope": "Review contract, modules and user activity; model future needs; prepare renewal options.",
+      "deliverables": "Licence usage report; right-sizing recommendations; renewal options summary.",
+      "value": "Reduces licence spend and avoids surprises at renewal.",
+      "icon": "BadgeDollarSign"
+     },
+     {
+      "id": "offering-249",
+      "number": "OFFERING 182",
+      "name": "NetSuite Upgrade & Version Management",
+      "definition": "Preparation for NetSuite releases twice a year: release preview testing, impact analysis on scripts and integrations, and fixes before the upgrade lands. Business users know what changes and when.",
+      "scope": "Review release notes; test customizations in release preview; fix impacted scripts and flows.",
+      "deliverables": "Release impact report; regression test results; applied fixes; user change notes.",
+      "value": "Lets each NetSuite release arrive without disruption.",
+      "icon": "CircleArrowUp"
+     }
+    ]
+   },
+   {
+    "id": "family-5-area-6",
+    "name": "Odoo Services",
+    "short": "Odoo",
+    "stage": "Implement & Connect",
+    "icon": "Blocks",
+    "offerings": [
+     {
+      "id": "offering-163",
+      "number": "OFFERING 183",
+      "name": "Odoo Sales, Inventory & Purchasing",
+      "definition": "Configuration of selected Odoo applications to connect sales, stock and purchasing workflows. The service defines how quotations, deliveries, replenishment and supplier transactions interact within the chosen edition, modules and business scope.",
+      "scope": "Map process; configure modules; define inventory and purchasing rules; test scenarios.",
+      "deliverables": "Configured workflow; module setup; transaction tests; role-based guidance.",
+      "value": "Improves coordination between customer demand and inventory supply.",
+      "icon": "Boxes"
+     },
+     {
+      "id": "offering-250",
+      "number": "OFFERING 184",
+      "name": "Odoo Community & Enterprise Implementation",
+      "definition": "Implementation of Odoo Community or Enterprise, on Odoo.sh, Odoo Online or your own servers. It helps choose the right edition and hosting, then configures the apps around agreed business processes.",
+      "scope": "Recommend edition and hosting; configure the selected apps; test end-to-end business scenarios.",
+      "deliverables": "Configured Odoo instance; edition and hosting recommendation; process documentation; user handover.",
+      "value": "Delivers an integrated business system at a sensible cost.",
+      "icon": "Blocks"
+     },
+     {
+      "id": "offering-251",
+      "number": "OFFERING 185",
+      "name": "Odoo ERP Migration & Upgrades",
+      "definition": "Upgrade of Odoo between versions, or from Community to Enterprise, including custom modules and data. Custom code is ported, data is migrated and every key process is retested.",
+      "scope": "Analyse the current version and modules; port custom code; migrate the database and retest processes.",
+      "deliverables": "Upgraded Odoo instance; ported modules; migration test report; rollback plan.",
+      "value": "Keeps Odoo current and supported without losing customizations.",
+      "icon": "RefreshCw"
+     },
+     {
+      "id": "offering-252",
+      "number": "OFFERING 186",
+      "name": "Odoo Custom Module Development",
+      "definition": "Development of custom Odoo modules in Python and OWL for needs the standard apps do not cover. Modules follow Odoo conventions so they survive future upgrades.",
+      "scope": "Define requirements; build models, views, reports and automations; review and test the code.",
+      "deliverables": "Custom modules with source code; technical documentation; test evidence.",
+      "value": "Fits Odoo to unique processes while staying upgradeable.",
+      "icon": "CodeXml"
+     },
+     {
+      "id": "offering-253",
+      "number": "OFFERING 187",
+      "name": "Odoo Manufacturing (MRP)",
+      "definition": "Configuration of Odoo Manufacturing: bills of materials, work centres, routings, work orders, quality checks and maintenance. Production is planned from sales demand and stock levels.",
+      "scope": "Set up products, BOMs and work centres; configure planning, quality and shop-floor screens; test production runs.",
+      "deliverables": "Configured MRP; production process maps; shop-floor setup; operator training.",
+      "value": "Gives production real-time control of orders, capacity and costs.",
+      "icon": "Factory"
+     },
+     {
+      "id": "offering-254",
+      "number": "OFFERING 188",
+      "name": "Odoo POS & Retail Solutions",
+      "definition": "Implementation of Odoo Point of Sale for shops, restaurants and multi-store retail, with hardware, payments and offline mode. Sales, stock and loyalty stay in sync with the back office.",
+      "scope": "Configure shops, products and pricing; set up hardware and payment terminals; connect loyalty and inventory.",
+      "deliverables": "Live POS setup; hardware and payment configuration; store procedures; cashier training.",
+      "value": "Connects every till to stock and finance in real time.",
+      "icon": "Store"
+     },
+     {
+      "id": "offering-255",
+      "number": "OFFERING 189",
+      "name": "Odoo eCommerce Implementation",
+      "definition": "Implementation of Odoo Website and eCommerce so the online store shares products, prices, stock and customers with the ERP. Orders, payments and deliveries flow into Odoo automatically.",
+      "scope": "Build the store and theme; configure catalogue, payments and shipping; test checkout to delivery.",
+      "deliverables": "Live Odoo store; theme customization; payment and shipping setup; store guide.",
+      "value": "Runs online sales without a separate commerce system.",
+      "icon": "ShoppingBag"
+     },
+     {
+      "id": "offering-256",
+      "number": "OFFERING 190",
+      "name": "Odoo Accounting & Finance",
+      "definition": "Configuration of Odoo Accounting with localization, taxes, bank feeds, reconciliation, budgets and financial reports. It is set up for local statutory rules and the finance team's close process.",
+      "scope": "Configure the chart of accounts and localization; connect banks; set up taxes, reconciliation and reports.",
+      "deliverables": "Configured accounting; localization setup; bank integration; close checklist.",
+      "value": "Brings accurate, timely books inside the same system as operations.",
+      "icon": "Calculator"
+     },
+     {
+      "id": "offering-257",
+      "number": "OFFERING 191",
+      "name": "Odoo Warehouse Management",
+      "definition": "Configuration of Odoo Inventory for multi-warehouse operations: routes, putaway rules, batch and wave picking, barcode scanning and lot or serial tracking. Stock moves are traceable end to end.",
+      "scope": "Design warehouses and routes; configure barcode operations and tracking; test receipt to shipment.",
+      "deliverables": "Configured inventory; route design; barcode setup; warehouse training.",
+      "value": "Improves stock accuracy and picking productivity.",
+      "icon": "Warehouse"
+     },
+     {
+      "id": "offering-258",
+      "number": "OFFERING 192",
+      "name": "Odoo HR & Payroll",
+      "definition": "Implementation of Odoo Employees, Recruitment, Time Off, Attendance, Expenses and Payroll with local payroll rules. People processes and pay run in one place.",
+      "scope": "Configure HR apps and approval flows; set up payroll structures and rules; run parallel payroll tests.",
+      "deliverables": "Configured HR and payroll; salary rules; parallel run results; HR user guide.",
+      "value": "Simplifies people administration and reduces payroll errors.",
+      "icon": "Users"
+     },
+     {
+      "id": "offering-259",
+      "number": "OFFERING 193",
+      "name": "Odoo CRM Implementation",
+      "definition": "Configuration of Odoo CRM for leads, pipelines, activities, quotations and sales reporting. Sales hand orders straight to delivery and invoicing in the same system.",
+      "scope": "Design pipeline stages and rules; configure lead capture and quotations; set up sales dashboards.",
+      "deliverables": "Configured CRM; pipeline design; sales reports; sales team training.",
+      "value": "Gives sales a clear pipeline connected to fulfilment.",
+      "icon": "Handshake"
+     },
+     {
+      "id": "offering-260",
+      "number": "OFFERING 194",
+      "name": "Odoo Marketplace App Development",
+      "definition": "Design, build and publication of Odoo apps for the Odoo Apps Store. Apps are built for several Odoo versions, documented and supported after launch.",
+      "scope": "Define the app and target versions; develop and test; prepare listing, documentation and support.",
+      "deliverables": "Published Odoo app; source code; listing content; version support plan.",
+      "value": "Turns Odoo expertise into a product that reaches many customers.",
+      "icon": "Package"
+     },
+     {
+      "id": "offering-261",
+      "number": "OFFERING 195",
+      "name": "Odoo API & Third-party Integrations",
+      "definition": "Integration of Odoo with marketplaces, payment gateways, shipping carriers, banks and other systems through XML-RPC, JSON-RPC or REST. Data syncs reliably with clear error handling.",
+      "scope": "Design integration flows; build connectors; set up logging, retries and monitoring.",
+      "deliverables": "Working integrations; API documentation; error-handling runbook; test evidence.",
+      "value": "Connects Odoo to the rest of the business without manual work.",
+      "icon": "Cable"
+     },
+     {
+      "id": "offering-262",
+      "number": "OFFERING 196",
+      "name": "Odoo Data Migration",
+      "definition": "Migration of customers, products, stock, open documents and accounting balances into Odoo from legacy systems or spreadsheets. Data is cleansed, imported and reconciled before go-live.",
+      "scope": "Map source data to Odoo models; cleanse and transform; run trial imports and reconcile.",
+      "deliverables": "Data mapping; import scripts; reconciliation reports; cutover plan.",
+      "value": "Starts Odoo with complete, trusted data.",
+      "icon": "ArrowRightLeft"
+     },
+     {
+      "id": "offering-263",
+      "number": "OFFERING 197",
+      "name": "Odoo Managed Services",
+      "definition": "Ongoing hosting support, administration, bug fixing and enhancement of Odoo under an agreed service level. A named team handles requests and keeps modules and data healthy.",
+      "scope": "Handle tickets and user administration; maintain custom modules and integrations; deliver monthly improvements.",
+      "deliverables": "Service level agreement; monthly service report; enhancement log; backup checks.",
+      "value": "Keeps Odoo stable and improving without an in-house team.",
+      "icon": "Headset"
+     },
+     {
+      "id": "offering-264",
+      "number": "OFFERING 198",
+      "name": "Odoo Performance Optimization",
+      "definition": "Diagnosis and tuning of a slow Odoo instance: database queries, indexes, workers, scheduled actions and heavy custom code. Results are measured before and after.",
+      "scope": "Profile the database and server; tune queries, indexes and workers; optimize custom code.",
+      "deliverables": "Performance assessment; applied tuning; before-and-after measurements; sizing advice.",
+      "value": "Makes Odoo fast for users even as data grows.",
+      "icon": "Gauge"
+     }
+    ]
+   },
+   {
     "id": "family-5-area-3",
     "name": "Data Migration & Integration",
     "short": "Data & Integration",
@@ -1998,37 +2336,27 @@
     "offerings": [
      {
       "id": "offering-167",
-      "number": "OFFERING 167",
-      "name": "ERP Data Migration & Cutover",
-      "definition": "A bounded migration engagement that moves agreed ERP data and coordinates transition to the target system. It combines trial migrations, business reconciliation and cutover decisions so acceptance is based on verified records and balances.",
-      "scope": "Define migration scope; prepare data; trial imports; reconcile; execute cutover.",
-      "deliverables": "Migration scripts; reconciled data; business sign-off; cutover and rollback plan.",
-      "value": "Reduces disruption and uncertainty during ERP transition.",
-      "icon": "ArrowRightLeft"
-     },
-     {
-      "id": "offering-168",
-      "number": "OFFERING 168",
-      "name": "ERP Data Migration & Reconciliation",
-      "definition": "Preparation and transfer of ERP data with explicit checks that the target records reflect the approved source. It addresses cleansing, mapping and reconciliation rather than treating successful file import as proof of correctness.",
-      "scope": "Profile and clean data; map fields; trial load; reconcile records and totals.",
-      "deliverables": "Mapping rules; migration routines; reconciliation results; exception log.",
-      "value": "Improves trust in the data used after implementation.",
+      "number": "OFFERING 199",
+      "name": "ERP Data Migration, Cutover & Reconciliation",
+      "definition": "Migration of master data, open transactions and balances into a new ERP, proven correct through trial loads and business reconciliation rather than a successful file import. It ends with a rehearsed cutover and a rollback plan.",
+      "scope": "Profile and cleanse data; map fields; run trial loads; reconcile records and totals; execute cutover.",
+      "deliverables": "Mapping rules; migration routines; reconciliation results; cutover and rollback plan.",
+      "value": "Starts the new ERP on numbers the business trusts, with no nasty surprises after go-live.",
       "icon": "ArrowRightLeft"
      },
      {
       "id": "offering-169",
-      "number": "OFFERING 169",
-      "name": "ERP Integration with CRM, Commerce, POS & Legacy Apps",
-      "definition": "Integration of an ERP with customer, commerce, point-of-sale or legacy applications. The design defines authoritative records, transaction timing and recovery behavior so updates remain consistent across the business workflow.",
-      "scope": "Specify interfaces; map data ownership; implement synchronization; test retries and duplicates.",
-      "deliverables": "Integration components; interface specification; exception handling; operating guide.",
-      "value": "Reduces duplicated entry and mismatched transaction states.",
-      "icon": "Cable"
+      "number": "OFFERING 200",
+      "name": "ERP Integration & Automation: CRM, Commerce, POS & Legacy",
+      "definition": "Integration and automation between the ERP and customer, commerce, point-of-sale, banking and legacy systems, using iPaaS tools, APIs or events. Records have one owner, updates stay consistent, and manual hand-offs disappear.",
+      "scope": "Map data ownership and hand-offs; build integrations and automations; test retries, duplicates and failures; monitor.",
+      "deliverables": "Integration and automation flows; interface specification; monitoring setup; operating runbook.",
+      "value": "Ends double entry and the errors and delays that come with it.",
+      "icon": "Workflow"
      },
      {
       "id": "offering-170",
-      "number": "OFFERING 170",
+      "number": "OFFERING 201",
       "name": "Salesforce CRM & CRM-to-ERP Handoff",
       "definition": "Configuration of agreed Salesforce customer-management workflows and their handoff to an ERP. It connects the commercial process to fulfillment or financial processing, with status returned to the CRM where required.",
       "scope": "Map customer and order flow; configure CRM; integrate handoff and status updates.",
@@ -2038,36 +2366,254 @@
      },
      {
       "id": "offering-171",
-      "number": "OFFERING 171",
+      "number": "OFFERING 202",
       "name": "Shopify & Commerce-to-ERP Integration",
       "definition": "Integration of Shopify commerce activity with the selected ERP or business systems. It defines product, order, stock, fulfillment and returns behavior so customer-facing information and back-office records can be reconciled.",
       "scope": "Map records; connect interfaces; handle inventory, returns and failures; reconcile.",
       "deliverables": "Commerce integration; mapping rules; reconciliation checks; support procedures.",
       "value": "Reduces manual order handling and inconsistent stock or fulfillment information.",
       "icon": "Cable"
+     },
+     {
+      "id": "offering-165",
+      "number": "OFFERING 203",
+      "name": "Reachware iPaaS Integration",
+      "definition": "Implementation of agreed integration flows using Reachware as the integration platform. It connects selected business systems through explicit mappings, operational monitoring and exception handling, subject to available connectors and platform capabilities.",
+      "scope": "Confirm connectors; map records; build flows; test errors and ownership.",
+      "deliverables": "Integration flows; mapping specifications; monitoring setup; support runbook.",
+      "value": "Reduces manual movement of information across connected systems.",
+      "icon": "Cable"
+     },
+     {
+      "id": "offering-265",
+      "number": "OFFERING 204",
+      "name": "ERP Cloud Migration",
+      "definition": "Migration of on-premise ERP to the cloud, either to the vendor's SaaS edition or to managed cloud hosting. Data, integrations and users move with minimal downtime.",
+      "scope": "Assess the current environment; plan target hosting and cutover; migrate and validate.",
+      "deliverables": "Cloud migration plan; migrated environment; validation results; operations handover.",
+      "value": "Lowers infrastructure burden and improves availability.",
+      "icon": "CloudUpload"
+     }
+    ]
+   },
+   {
+    "id": "family-5-area-8",
+    "name": "AI-powered ERP Services",
+    "short": "AI for ERP",
+    "stage": "Automate & Predict",
+    "icon": "BrainCircuit",
+    "offerings": [
+     {
+      "id": "offering-266",
+      "number": "OFFERING 205",
+      "name": "AI ERP Copilots",
+      "definition": "AI assistants inside or beside the ERP that answer questions, find records, draft documents and guide users in plain language. They respect ERP permissions and show where answers came from.",
+      "scope": "Choose use cases; connect the copilot to ERP data with access controls; test and roll out.",
+      "deliverables": "Working copilot; use-case catalogue; security design; adoption guide.",
+      "value": "Makes the ERP easier and faster for everyday users.",
+      "icon": "Bot"
+     },
+     {
+      "id": "offering-267",
+      "number": "OFFERING 206",
+      "name": "AI-powered Financial Automation",
+      "definition": "AI for finance work such as invoice capture, matching, reconciliation, expense review and close tasks, with people approving exceptions. Routine entries flow straight into the ERP.",
+      "scope": "Select finance processes; build AI extraction and matching; set review and approval steps.",
+      "deliverables": "Automated finance flows; accuracy measurements; exception workflow; control documentation.",
+      "value": "Shortens the close and frees finance teams for analysis.",
+      "icon": "Receipt"
+     },
+     {
+      "id": "offering-268",
+      "number": "OFFERING 207",
+      "name": "AI Demand Forecasting",
+      "definition": "Machine-learning demand forecasts by product, location and period, using sales history, seasonality, promotions and external signals. Forecasts feed ERP planning.",
+      "scope": "Prepare demand data; build and validate forecast models; publish forecasts into ERP planning.",
+      "deliverables": "Forecast models; accuracy report; ERP planning integration; forecast dashboard.",
+      "value": "Plans stock and production on better demand estimates.",
+      "icon": "ChartLine"
+     },
+     {
+      "id": "offering-269",
+      "number": "OFFERING 208",
+      "name": "AI Inventory Optimization",
+      "definition": "AI-driven reorder points, safety stock and replenishment suggestions across warehouses and stores. It balances availability against stock holding cost.",
+      "scope": "Analyse stock, demand and lead times; model optimal levels; push suggestions to ERP replenishment.",
+      "deliverables": "Optimized stock parameters; replenishment suggestions; savings estimate; monitoring dashboard.",
+      "value": "Reduces stockouts and excess inventory at the same time.",
+      "icon": "Boxes"
+     },
+     {
+      "id": "offering-270",
+      "number": "OFFERING 209",
+      "name": "AI Procurement Automation",
+      "definition": "AI for purchasing: requisition intake, supplier suggestions, quote comparison, contract checks and PO creation in the ERP. Buyers focus on decisions, not paperwork.",
+      "scope": "Map procurement steps; build AI intake and comparison; connect approvals and PO creation.",
+      "deliverables": "Automated procurement flow; supplier insights; approval workflow; savings tracking.",
+      "value": "Speeds up buying and improves supplier choices.",
+      "icon": "ShoppingCart"
+     },
+     {
+      "id": "offering-271",
+      "number": "OFFERING 210",
+      "name": "AI Sales Forecasting",
+      "definition": "AI forecasts of revenue and bookings from pipeline, order history and customer behaviour, compared with sales team calls. Leaders see where the quarter will land.",
+      "scope": "Combine CRM and ERP data; build forecast models; publish forecasts and variance views.",
+      "deliverables": "Sales forecast models; accuracy tracking; forecast dashboard; review cadence.",
+      "value": "Gives leaders a more reliable revenue outlook.",
+      "icon": "TrendingUp"
+     },
+     {
+      "id": "offering-272",
+      "number": "OFFERING 211",
+      "name": "AI Customer Insights",
+      "definition": "Customer segmentation, churn risk, lifetime value and next-best-offer insights from ERP and CRM data. Sales and service teams act on them inside their daily tools.",
+      "scope": "Prepare customer data; build segmentation and scoring models; surface insights in ERP or CRM.",
+      "deliverables": "Customer segments and scores; insight dashboards; action playbooks.",
+      "value": "Helps grow and keep the most valuable customers.",
+      "icon": "Users"
+     },
+     {
+      "id": "offering-273",
+      "number": "OFFERING 212",
+      "name": "AI-powered ERP Reporting",
+      "definition": "Natural-language reporting on ERP data: ask a question, get a chart, table or written summary with the numbers checked against the source. Management packs can be drafted automatically.",
+      "scope": "Model trusted ERP data; set up natural-language querying; automate narrative report drafts.",
+      "deliverables": "Conversational reporting; automated report drafts; data definitions; user guide.",
+      "value": "Gets answers from ERP data without waiting for analysts.",
+      "icon": "FileText"
+     },
+     {
+      "id": "offering-274",
+      "number": "OFFERING 213",
+      "name": "Intelligent Workflow Automation",
+      "definition": "Workflows that combine ERP rules, AI decisions and human approvals, for example order exceptions, credit holds or vendor onboarding. Each step is logged and auditable.",
+      "scope": "Pick high-volume workflows; design AI and approval steps; build, test and monitor.",
+      "deliverables": "Automated workflows; decision rules; audit log design; performance report.",
+      "value": "Handles more work with the same team and fewer delays.",
+      "icon": "Sparkles"
+     },
+     {
+      "id": "offering-275",
+      "number": "OFFERING 214",
+      "name": "ERP AI Agent Development",
+      "definition": "Custom AI agents that carry out multi-step ERP tasks, such as preparing orders, chasing payments or updating records, through safe tool access and human checkpoints.",
+      "scope": "Define agent tasks and limits; build tools on ERP APIs; add approvals, logging and evaluation.",
+      "deliverables": "Working AI agents; tool and permission design; evaluation results; operating guide.",
+      "value": "Automates complex ERP tasks safely and measurably.",
+      "icon": "BrainCircuit"
+     }
+    ]
+   },
+   {
+    "id": "family-5-area-9",
+    "name": "Industry-specific ERP Solutions",
+    "short": "Industry ERP",
+    "stage": "Tailor by Industry",
+    "icon": "Factory",
+    "offerings": [
+     {
+      "id": "offering-276",
+      "number": "OFFERING 215",
+      "name": "Retail & Omnichannel ERP",
+      "definition": "ERP for retailers selling in stores, online and on marketplaces, with one view of stock, prices, promotions and customers. Orders can be fulfilled from any location.",
+      "scope": "Configure items, pricing and promotions; connect POS, eCommerce and marketplaces; set up omnichannel fulfilment.",
+      "deliverables": "Retail ERP setup; channel integrations; fulfilment rules; store and head-office training.",
+      "value": "Gives shoppers a consistent experience across every channel.",
+      "icon": "Store"
+     },
+     {
+      "id": "offering-277",
+      "number": "OFFERING 216",
+      "name": "Manufacturing ERP",
+      "definition": "ERP for discrete and process manufacturers covering BOMs, production planning, shop floor, quality and costing. Plans follow real demand and capacity.",
+      "scope": "Configure products, BOMs and routings; set up planning, quality and costing; test production cycles.",
+      "deliverables": "Manufacturing ERP setup; planning rules; costing model; shop-floor training.",
+      "value": "Improves on-time delivery and production cost control.",
+      "icon": "Factory"
+     },
+     {
+      "id": "offering-278",
+      "number": "OFFERING 217",
+      "name": "Wholesale & Distribution ERP",
+      "definition": "ERP for distributors with multi-warehouse stock, landed cost, customer pricing, purchasing and fast order fulfilment. Margins are visible by customer and product.",
+      "scope": "Configure warehouses, pricing and landed cost; set up purchasing and replenishment; test order-to-delivery.",
+      "deliverables": "Distribution ERP setup; pricing structure; replenishment rules; warehouse training.",
+      "value": "Protects margins and speeds up fulfilment.",
+      "icon": "Truck"
+     },
+     {
+      "id": "offering-279",
+      "number": "OFFERING 218",
+      "name": "Food & Beverage ERP",
+      "definition": "ERP for food and beverage producers with recipes, lot traceability, expiry dates, quality checks and recall readiness. It supports food safety and regulatory requirements.",
+      "scope": "Configure recipes and lots; set up expiry, quality and traceability; test a mock recall.",
+      "deliverables": "Food and beverage ERP setup; traceability design; mock recall report; quality procedures.",
+      "value": "Supports food safety and fast, accurate recalls.",
+      "icon": "UtensilsCrossed"
+     },
+     {
+      "id": "offering-280",
+      "number": "OFFERING 219",
+      "name": "Healthcare ERP",
+      "definition": "ERP for clinics, hospitals and healthcare suppliers covering finance, procurement, inventory of medical supplies, assets and HR. Sensitive data is protected with strict access.",
+      "scope": "Configure finance, procurement and supply inventory; set up asset tracking; apply access and privacy controls.",
+      "deliverables": "Healthcare ERP setup; supply and asset processes; access model; user training.",
+      "value": "Gives healthcare operations reliable supplies and financial control.",
+      "icon": "Hospital"
+     },
+     {
+      "id": "offering-281",
+      "number": "OFFERING 220",
+      "name": "Construction & Project ERP",
+      "definition": "ERP for construction and project-based firms covering job costing, budgets, subcontracts, progress billing, retention and equipment. Each project's margin is visible as work progresses.",
+      "scope": "Configure projects and cost codes; set up budgets, subcontracts and progress billing; test project cycles.",
+      "deliverables": "Project ERP setup; job costing structure; billing rules; project manager training.",
+      "value": "Keeps projects on budget and cash flowing.",
+      "icon": "HardHat"
+     },
+     {
+      "id": "offering-282",
+      "number": "OFFERING 221",
+      "name": "Professional Services ERP",
+      "definition": "ERP for consultancies, agencies and firms covering resource planning, timesheets, project billing, expenses and utilization. Leaders see profitability by client and project.",
+      "scope": "Configure projects, rates and billing; set up timesheets and expenses; build utilization reports.",
+      "deliverables": "Services ERP setup; billing rules; utilization dashboards; team training.",
+      "value": "Raises utilization and billing accuracy.",
+      "icon": "BriefcaseBusiness"
+     },
+     {
+      "id": "offering-283",
+      "number": "OFFERING 222",
+      "name": "Education ERP",
+      "definition": "ERP for schools, colleges and training providers covering admissions, fees, finance, HR, procurement and assets. Fee collection and reporting are simplified.",
+      "scope": "Configure admissions and fee structures; set up finance, HR and procurement; connect learning systems.",
+      "deliverables": "Education ERP setup; fee and billing rules; integration with learning systems; staff training.",
+      "value": "Simplifies administration so staff can focus on learners.",
+      "icon": "GraduationCap"
+     },
+     {
+      "id": "offering-284",
+      "number": "OFFERING 223",
+      "name": "Real Estate ERP",
+      "definition": "ERP for developers and property managers covering properties, units, leases, rent billing, maintenance and owner reporting. Occupancy and income are visible per property.",
+      "scope": "Configure properties and units; set up leases, billing and maintenance; build owner and portfolio reports.",
+      "deliverables": "Real estate ERP setup; lease and billing rules; portfolio reports; user training.",
+      "value": "Improves rent collection and portfolio visibility.",
+      "icon": "House"
      }
     ]
    },
    {
     "id": "family-5-area-4",
-    "name": "Go-live, Support & Optimization",
-    "short": "Support & Optimization",
-    "stage": "Support & Optimize",
+    "name": "Go-live, Insight & Resilience",
+    "short": "Go-live & Resilience",
+    "stage": "Launch & Protect",
     "icon": "Rocket",
     "offerings": [
      {
-      "id": "offering-172",
-      "number": "OFFERING 172",
-      "name": "ERP Health Check & Improvement",
-      "definition": "A focused review of an existing ERP followed by a prioritized improvement to one important constraint. It combines diagnosis with bounded corrective work rather than assuming a complete reimplementation is necessary.",
-      "scope": "Assess pain points; prioritize issue; implement agreed fix; validate workflow.",
-      "deliverables": "Health findings; targeted improvement; test evidence; next-step recommendations.",
-      "value": "Creates a practical improvement path for an underperforming ERP.",
-      "icon": "Stethoscope"
-     },
-     {
       "id": "offering-173",
-      "number": "OFFERING 173",
+      "number": "OFFERING 224",
       "name": "Training, Handover & Go-live Readiness",
       "definition": "Preparation of business users and operating teams to adopt and support a system at go-live. It combines role-based learning, practical guidance and explicit transition responsibilities so handover is operationally usable.",
       "scope": "Train roles; document procedures; prepare support handover; confirm cutover responsibilities.",
@@ -2076,34 +2622,103 @@
       "icon": "Rocket"
      },
      {
-      "id": "offering-174",
-      "number": "OFFERING 174",
-      "name": "ERP Support & Maintenance",
-      "definition": "An agreed post-launch service for triage, maintenance and ongoing ERP support. It defines service hours, responsibilities and the distinction between incident resolution and new change requests so expectations remain clear.",
-      "scope": "Handle issues; perform maintenance; manage escalations; prioritize agreed changes.",
-      "deliverables": "Support scope; ticket reports; maintenance records; operating reviews.",
-      "value": "Provides continuity and clear ownership after go-live.",
-      "icon": "Headset"
-     },
-     {
-      "id": "offering-175",
-      "number": "OFFERING 175",
-      "name": "ERP Review & Targeted Improvement",
-      "definition": "A scoped assessment and correction of a specific ERP problem, such as a workflow, report, configuration gap or integration. It starts with the observed business issue and validates that the selected change addresses it.",
-      "scope": "Diagnose issue; define improvement; configure or develop fix; test with users.",
-      "deliverables": "Review findings; implemented correction; user validation; updated guidance.",
-      "value": "Addresses a concrete operating problem without unnecessary transformation scope.",
-      "icon": "ClipboardCheck"
-     },
-     {
       "id": "offering-176",
-      "number": "OFFERING 176",
-      "name": "ERP Reporting & Operational Dashboards",
-      "definition": "Design and implementation of ERP reports and dashboards using agreed source data and calculation rules. It clarifies definitions, access and refresh needs so finance and operations can interpret the same measure consistently.",
-      "scope": "Define measures; validate sources; build reports; test reconciliation and access.",
-      "deliverables": "Report specifications; dashboards; reconciliation evidence; user guidance.",
-      "value": "Improves visibility of business performance using consistent definitions.",
+      "number": "OFFERING 225",
+      "name": "ERP Reporting, Analytics & BI",
+      "definition": "Reports, dashboards and BI on ERP data, in the ERP itself or in Power BI, Looker or Tableau, built on agreed definitions so finance, sales and operations see the same numbers. Leaders get one trusted view of the business.",
+      "scope": "Define measures and data model; validate sources; build reports and dashboards; set up refresh and access.",
+      "deliverables": "Reporting data model; dashboards; KPI definitions; reconciliation evidence.",
+      "value": "Ends arguments about whose numbers are right and speeds up decisions.",
       "icon": "ChartNoAxesCombined"
+     },
+     {
+      "id": "offering-285",
+      "number": "OFFERING 226",
+      "name": "ERP Security & Compliance",
+      "definition": "Review and hardening of ERP access, roles, segregation of duties, audit trails and data protection. It prepares the ERP for internal and external audits.",
+      "scope": "Review roles and permissions; assess segregation of duties; configure audit and security controls.",
+      "deliverables": "Access review; segregation-of-duties matrix; control improvements; audit evidence pack.",
+      "value": "Protects financial data and supports audits.",
+      "icon": "ShieldCheck"
+     },
+     {
+      "id": "offering-286",
+      "number": "OFFERING 227",
+      "name": "ERP Disaster Recovery",
+      "definition": "Backup, recovery and continuity planning for ERP systems, with tested restores and agreed recovery time and point objectives. The business knows how fast it can run again.",
+      "scope": "Define recovery objectives; set up backups and replicas; run and document restore tests.",
+      "deliverables": "ERP recovery plan; backup configuration; restore test report; recovery runbook.",
+      "value": "Keeps the business running when ERP systems fail.",
+      "icon": "DatabaseBackup"
+     }
+    ]
+   },
+   {
+    "id": "family-5-area-10",
+    "name": "ERP Care & Growth Plans",
+    "short": "Care & Growth",
+    "stage": "Support & Optimize",
+    "icon": "Headset",
+    "offerings": [
+     {
+      "id": "offering-172",
+      "number": "OFFERING 228",
+      "name": "ERP Health Check & Improvement",
+      "definition": "A fast, fixed-scope review of an existing ERP that pinpoints what slows people down or puts data at risk, then fixes the most important problem straight away. It is the easiest way to start working with MindSuite on any platform.",
+      "scope": "Assess pain points, configuration, data and integrations; prioritize issues; fix one agreed problem and validate it with users.",
+      "deliverables": "Health findings; implemented fix; prioritized improvement roadmap; next-step options.",
+      "value": "Shows quick, visible results without committing to a big programme.",
+      "icon": "Stethoscope"
+     },
+     {
+      "id": "offering-287",
+      "number": "OFFERING 229",
+      "name": "ERP Administration",
+      "definition": "Day-to-day ERP administration: users and roles, configuration changes, master data, scheduled jobs, backups and housekeeping. Small changes are handled quickly and safely.",
+      "scope": "Day-to-day ERP administration for teams that run the system themselves but need a safe pair of hands: users and roles, configuration changes, master data, scheduled jobs, backups and housekeeping.",
+      "deliverables": "Administration log; access reviews; configuration change records; monthly summary.",
+      "value": "Keeps the ERP clean, secure and running smoothly.",
+      "icon": "UserRoundCog"
+     },
+     {
+      "id": "offering-174",
+      "number": "OFFERING 230",
+      "name": "ERP Managed Services & Support",
+      "definition": "Complete care of your ERP under one service level: help desk, incident fixes, maintenance, monitoring of jobs and integrations, releases and small changes. It works for NetSuite, Odoo, Dynamics 365, ERPNext and mixed estates.",
+      "scope": "Run the service desk; resolve incidents; maintain configuration, scripts and integrations; manage releases and agreed changes.",
+      "deliverables": "Service level agreement; ticket and monthly service reports; maintenance records; quarterly review.",
+      "value": "One accountable partner, so problems are fixed before they hurt the business.",
+      "icon": "ServerCog"
+     },
+     {
+      "id": "offering-288",
+      "number": "OFFERING 231",
+      "name": "Dedicated ERP Support Teams",
+      "definition": "A dedicated team of ERP functional consultants, developers and administrators who work as an extension of your own team. Capacity scales up or down with demand.",
+      "scope": "A dedicated, MindSuite-managed team of ERP functional consultants, developers and administrators that works as an extension of your own. Unlike hiring individuals, the team, its quality and its cover are managed for you, and capacity scales with demand.",
+      "deliverables": "Dedicated team; onboarding plan; delivery reports; capacity review.",
+      "value": "Adds proven ERP skills without hiring delays.",
+      "icon": "Users"
+     },
+     {
+      "id": "offering-289",
+      "number": "OFFERING 232",
+      "name": "ERP Optimization Retainers",
+      "definition": "A monthly block of expert hours for continuous ERP improvement: new reports, automations, process tweaks and user ideas turned into working changes. Priorities are agreed each month and the benefit is tracked.",
+      "scope": "Collect and prioritize improvement ideas; deliver changes each month; measure the benefit.",
+      "deliverables": "Monthly improvement plan; delivered enhancements; benefit tracking; retainer report.",
+      "value": "Keeps the ERP getting better every month instead of slowly falling behind.",
+      "icon": "TrendingUp"
+     },
+     {
+      "id": "offering-290",
+      "number": "OFFERING 233",
+      "name": "ERP Adoption & Continuous Training",
+      "definition": "Training that continues after go-live: refresher sessions, onboarding for new staff, role-based guides and videos, and coaching for internal champions. Adoption is measured and weak spots are trained again.",
+      "scope": "Track adoption by role; build guides and videos; run refresher and new-joiner sessions; coach champions.",
+      "deliverables": "Adoption report; role-based guides and videos; session records; champion programme.",
+      "value": "Protects the ERP investment by making sure people keep using it well.",
+      "icon": "BookOpen"
      }
     ]
    }
@@ -2126,7 +2741,7 @@
     "offerings": [
      {
       "id": "offering-177",
-      "number": "OFFERING 177",
+      "number": "OFFERING 234",
       "name": "Frontend Engineer",
       "definition": "Builds and maintains user interfaces, components and accessibility to your design system. Added to your team as an individual specialist or as part of a project team, interviewed and approved by you and working in your tools and accounts.",
       "scope": "Typical skills: React, Next.js, TypeScript; Seniority, hours overlap and start date agreed per role; Interviewed and approved by you before joining; Works in your repositories, rituals and review process",
@@ -2136,7 +2751,7 @@
      },
      {
       "id": "offering-178",
-      "number": "OFFERING 178",
+      "number": "OFFERING 235",
       "name": "Backend Engineer",
       "definition": "Builds APIs, services, data models and integrations, with tests and documentation. Added to your team as an individual specialist or as part of a project team, interviewed and approved by you and working in your tools and accounts.",
       "scope": "Typical skills: Node.js, Python, Java, .NET; Seniority, hours overlap and start date agreed per role; Interviewed and approved by you before joining; Works in your repositories, rituals and review process",
@@ -2146,7 +2761,7 @@
      },
      {
       "id": "offering-179",
-      "number": "OFFERING 179",
+      "number": "OFFERING 236",
       "name": "Full-stack Engineer",
       "definition": "Delivers features end to end, from the database and API to the interface. Added to your team as an individual specialist or as part of a project team, interviewed and approved by you and working in your tools and accounts.",
       "scope": "Typical skills: TypeScript, Node.js, PostgreSQL; Seniority, hours overlap and start date agreed per role; Interviewed and approved by you before joining; Works in your repositories, rituals and review process",
@@ -2156,7 +2771,7 @@
      },
      {
       "id": "offering-180",
-      "number": "OFFERING 180",
+      "number": "OFFERING 237",
       "name": "Mobile Engineer",
       "definition": "Builds and releases iOS and Android features, and keeps app-store builds healthy. Added to your team as an individual specialist or as part of a project team, interviewed and approved by you and working in your tools and accounts.",
       "scope": "Typical skills: React Native, Flutter, Swift, Kotlin; Seniority, hours overlap and start date agreed per role; Interviewed and approved by you before joining; Works in your repositories, rituals and review process",
@@ -2166,7 +2781,7 @@
      },
      {
       "id": "offering-181",
-      "number": "OFFERING 181",
+      "number": "OFFERING 238",
       "name": "QA & Test Automation Engineer",
       "definition": "Writes test plans and automated tests, and reports quality before each release. Added to your team as an individual specialist or as part of a project team, interviewed and approved by you and working in your tools and accounts.",
       "scope": "Typical skills: Playwright, Cypress, Selenium; Seniority, hours overlap and start date agreed per role; Interviewed and approved by you before joining; Works in your repositories, rituals and review process",
@@ -2185,7 +2800,7 @@
     "offerings": [
      {
       "id": "offering-182",
-      "number": "OFFERING 182",
+      "number": "OFFERING 239",
       "name": "UX/UI Designer",
       "definition": "User flows, wireframes, interface designs and design-system components. Added to your team as an individual specialist or as part of a project team, interviewed and approved by you and working in your tools and accounts.",
       "scope": "Typical skills: Figma; Seniority, hours overlap and start date agreed per role; Interviewed and approved by you before joining; Works in your product team and design tools",
@@ -2195,7 +2810,7 @@
      },
      {
       "id": "offering-183",
-      "number": "OFFERING 183",
+      "number": "OFFERING 240",
       "name": "Product Designer",
       "definition": "Research, prototypes and tested designs for a product area, from problem to handoff. Added to your team as an individual specialist or as part of a project team, interviewed and approved by you and working in your tools and accounts.",
       "scope": "Typical skills: Figma, user research; Seniority, hours overlap and start date agreed per role; Interviewed and approved by you before joining; Works in your product team and design tools",
@@ -2205,7 +2820,7 @@
      },
      {
       "id": "offering-184",
-      "number": "OFFERING 184",
+      "number": "OFFERING 241",
       "name": "Business Analyst",
       "definition": "Documented processes, requirements and acceptance criteria agreed with stakeholders. Added to your team as an individual specialist or as part of a project team, interviewed and approved by you and working in your tools and accounts.",
       "scope": "Typical skills: Process mapping, backlog tools; Seniority, hours overlap and start date agreed per role; Interviewed and approved by you before joining; Works in your product team and backlog",
@@ -2215,7 +2830,7 @@
      },
      {
       "id": "offering-185",
-      "number": "OFFERING 185",
+      "number": "OFFERING 242",
       "name": "Product Owner Support",
       "definition": "Backlog refinement, prioritization support and sprint reviews alongside your product lead. Added to your team as an individual specialist or as part of a project team, interviewed and approved by you and working in your tools and accounts.",
       "scope": "Typical skills: Jira, Azure DevOps; Seniority, hours overlap and start date agreed per role; Interviewed and approved by you before joining; Works in your product team and backlog",
@@ -2225,7 +2840,7 @@
      },
      {
       "id": "offering-186",
-      "number": "OFFERING 186",
+      "number": "OFFERING 243",
       "name": "Technical Writer",
       "definition": "User guides, API documentation and runbooks kept in step with releases. Added to your team as an individual specialist or as part of a project team, interviewed and approved by you and working in your tools and accounts.",
       "scope": "Typical skills: Docs-as-code, Markdown; Seniority, hours overlap and start date agreed per role; Interviewed and approved by you before joining; Works in your repositories and documentation tools",
@@ -2244,7 +2859,7 @@
     "offerings": [
      {
       "id": "offering-187",
-      "number": "OFFERING 187",
+      "number": "OFFERING 244",
       "name": "DevOps Engineer",
       "definition": "Builds and maintains CI/CD pipelines, environments and release automation. Added to your team as an individual specialist or as part of a project team, interviewed and approved by you and working in your tools and accounts.",
       "scope": "Typical skills: GitHub Actions, Azure DevOps, GitLab CI; Seniority, hours overlap and start date agreed per role; Interviewed and approved by you before joining; Works in your cloud accounts and delivery tooling",
@@ -2254,7 +2869,7 @@
      },
      {
       "id": "offering-188",
-      "number": "OFFERING 188",
+      "number": "OFFERING 245",
       "name": "Cloud Engineer",
       "definition": "Provisions and manages cloud infrastructure as code, with access and cost in view. Added to your team as an individual specialist or as part of a project team, interviewed and approved by you and working in your tools and accounts.",
       "scope": "Typical skills: AWS, Azure, Google Cloud, Terraform; Seniority, hours overlap and start date agreed per role; Interviewed and approved by you before joining; Works in your cloud accounts and delivery tooling",
@@ -2264,7 +2879,7 @@
      },
      {
       "id": "offering-189",
-      "number": "OFFERING 189",
+      "number": "OFFERING 246",
       "name": "Site Reliability Engineer",
       "definition": "Monitoring, alerting, incident response and reliability improvements for agreed services. Added to your team as an individual specialist or as part of a project team, interviewed and approved by you and working in your tools and accounts.",
       "scope": "Typical skills: Prometheus, Grafana, cloud monitoring; Seniority, hours overlap and start date agreed per role; Interviewed and approved by you before joining; Works in your cloud accounts and on-call process",
@@ -2274,7 +2889,7 @@
      },
      {
       "id": "offering-190",
-      "number": "OFFERING 190",
+      "number": "OFFERING 247",
       "name": "Platform Engineer",
       "definition": "Container platforms and internal tooling that make delivery repeatable for your teams. Added to your team as an individual specialist or as part of a project team, interviewed and approved by you and working in your tools and accounts.",
       "scope": "Typical skills: Kubernetes, Docker, Helm; Seniority, hours overlap and start date agreed per role; Interviewed and approved by you before joining; Works in your cloud accounts and delivery tooling",
@@ -2284,7 +2899,7 @@
      },
      {
       "id": "offering-191",
-      "number": "OFFERING 191",
+      "number": "OFFERING 248",
       "name": "Database Administrator",
       "definition": "Performance tuning, backups, upgrades and access control for agreed databases. Added to your team as an individual specialist or as part of a project team, interviewed and approved by you and working in your tools and accounts.",
       "scope": "Typical skills: PostgreSQL, SQL Server, MySQL; Seniority, hours overlap and start date agreed per role; Interviewed and approved by you before joining; Works in your environments and change process",
@@ -2303,7 +2918,7 @@
     "offerings": [
      {
       "id": "offering-192",
-      "number": "OFFERING 192",
+      "number": "OFFERING 249",
       "name": "Data Engineer",
       "definition": "Data pipelines, models and quality checks that feed reporting and AI work. Added to your team as an individual specialist or as part of a project team, interviewed and approved by you and working in your tools and accounts.",
       "scope": "Typical skills: SQL, Python, dbt, Spark; Seniority, hours overlap and start date agreed per role; Interviewed and approved by you before joining; Works in your data platform and access controls",
@@ -2313,7 +2928,7 @@
      },
      {
       "id": "offering-193",
-      "number": "OFFERING 193",
+      "number": "OFFERING 250",
       "name": "BI & Reporting Analyst",
       "definition": "Dashboards and reports with agreed metric definitions and data sources. Added to your team as an individual specialist or as part of a project team, interviewed and approved by you and working in your tools and accounts.",
       "scope": "Typical skills: Power BI, Looker, Tableau; Seniority, hours overlap and start date agreed per role; Interviewed and approved by you before joining; Works in your data platform and reporting tools",
@@ -2323,7 +2938,7 @@
      },
      {
       "id": "offering-194",
-      "number": "OFFERING 194",
+      "number": "OFFERING 251",
       "name": "Machine Learning Engineer",
       "definition": "Trains, evaluates and deploys models, with monitoring for drift and quality. Added to your team as an individual specialist or as part of a project team, interviewed and approved by you and working in your tools and accounts.",
       "scope": "Typical skills: Python, scikit-learn, PyTorch, MLflow; Seniority, hours overlap and start date agreed per role; Interviewed and approved by you before joining; Works in your data platform and access controls",
@@ -2333,7 +2948,7 @@
      },
      {
       "id": "offering-195",
-      "number": "OFFERING 195",
+      "number": "OFFERING 252",
       "name": "AI & LLM Engineer",
       "definition": "Builds assistants, retrieval and automation features with evaluation checks and cost limits. Added to your team as an individual specialist or as part of a project team, interviewed and approved by you and working in your tools and accounts.",
       "scope": "Typical skills: OpenAI, Claude, open models, RAG; Seniority, hours overlap and start date agreed per role; Interviewed and approved by you before joining; Works in your data platform and access controls",
@@ -2343,7 +2958,7 @@
      },
      {
       "id": "offering-196",
-      "number": "OFFERING 196",
+      "number": "OFFERING 253",
       "name": "MLOps Engineer",
       "definition": "Pipelines for training, deploying and monitoring models in production. Added to your team as an individual specialist or as part of a project team, interviewed and approved by you and working in your tools and accounts.",
       "scope": "Typical skills: MLflow, Kubeflow, cloud ML services; Seniority, hours overlap and start date agreed per role; Interviewed and approved by you before joining; Works in your cloud accounts and delivery tooling",
@@ -2362,7 +2977,7 @@
     "offerings": [
      {
       "id": "offering-197",
-      "number": "OFFERING 197",
+      "number": "OFFERING 254",
       "name": "ERP Functional Consultant",
       "definition": "Maps processes to the platform, configures modules and supports user acceptance testing. Added to your team as an individual specialist or as part of a project team, interviewed and approved by you and working in your tools and accounts.",
       "scope": "Typical skills: Oracle NetSuite, Odoo, ERPNext, SAP; Seniority, hours overlap and start date agreed per role; Interviewed and approved by you before joining; Works in your ERP environments and change process",
@@ -2372,7 +2987,7 @@
      },
      {
       "id": "offering-198",
-      "number": "OFFERING 198",
+      "number": "OFFERING 255",
       "name": "ERP Technical Developer",
       "definition": "Scripts, customizations, reports and data migrations on the ERP platform. Added to your team as an individual specialist or as part of a project team, interviewed and approved by you and working in your tools and accounts.",
       "scope": "Typical skills: SuiteScript, Python, ABAP; Seniority, hours overlap and start date agreed per role; Interviewed and approved by you before joining; Works in your ERP environments and change process",
@@ -2382,7 +2997,7 @@
      },
      {
       "id": "offering-199",
-      "number": "OFFERING 199",
+      "number": "OFFERING 256",
       "name": "CRM Developer",
       "definition": "Configures and extends CRM objects, automation and integrations. Added to your team as an individual specialist or as part of a project team, interviewed and approved by you and working in your tools and accounts.",
       "scope": "Typical skills: Salesforce, Apex, Flows; Seniority, hours overlap and start date agreed per role; Interviewed and approved by you before joining; Works in your CRM environments and change process",
@@ -2392,7 +3007,7 @@
      },
      {
       "id": "offering-200",
-      "number": "OFFERING 200",
+      "number": "OFFERING 257",
       "name": "Integration Developer",
       "definition": "Connects ERP, CRM and other systems through APIs, with error handling and monitoring. Added to your team as an individual specialist or as part of a project team, interviewed and approved by you and working in your tools and accounts.",
       "scope": "Typical skills: REST, GraphQL, n8n, Make; Seniority, hours overlap and start date agreed per role; Interviewed and approved by you before joining; Works in your integration platform and environments",
@@ -2402,7 +3017,7 @@
      },
      {
       "id": "offering-201",
-      "number": "OFFERING 201",
+      "number": "OFFERING 258",
       "name": "ERP Support Analyst",
       "definition": "Handles user requests, fixes configuration issues and keeps a record of changes. Added to your team as an individual specialist or as part of a project team, interviewed and approved by you and working in your tools and accounts.",
       "scope": "Typical skills: Your ERP and ticketing tool; Seniority, hours overlap and start date agreed per role; Interviewed and approved by you before joining; Works in your ERP and support process",
@@ -2421,7 +3036,7 @@
     "offerings": [
      {
       "id": "offering-202",
-      "number": "OFFERING 202",
+      "number": "OFFERING 259",
       "name": "Staff Augmentation",
       "definition": "Individual specialists added to a team your leads already run. Your team directs the daily work and owns delivery, and the specialists work your backlog for weeks to months.",
       "scope": "Agree roles and seniority; Hours overlap, start date and notice period; Rate basis; Interview and approve each person",
@@ -2431,7 +3046,7 @@
      },
      {
       "id": "offering-203",
-      "number": "OFFERING 203",
+      "number": "OFFERING 260",
       "name": "Project-based Team",
       "definition": "A small cross-functional team that owns an agreed scope with your product owner. A MindSuite delivery lead directs the work and delivery is measured against agreed acceptance criteria.",
       "scope": "Agree scope and acceptance criteria; Team shape and milestones; Governance with your product owner; Handover plan",
@@ -2441,7 +3056,7 @@
      },
      {
       "id": "offering-204",
-      "number": "OFFERING 204",
+      "number": "OFFERING 261",
       "name": "Dedicated Team",
       "definition": "A stable team working a long-running product or platform roadmap. Direction is shared through an agreed governance cadence, and ownership is agreed per roadmap item.",
       "scope": "Agree team shape and governance; Review cadence; How the team scales up or down; Rolling roadmap",
@@ -2469,7 +3084,7 @@
     "offerings": [
      {
       "id": "offering-205",
-      "number": "OFFERING 205",
+      "number": "OFFERING 262",
       "name": "Infrastructure & Application Monitoring",
       "definition": "Monitoring of the infrastructure and applications in scope, so problems are seen early and routed to the right people. Coverage, alert rules and escalation are agreed before the service starts.",
       "scope": "Agree systems in scope; Define alert rules and thresholds; Set the escalation path; Review coverage regularly",
@@ -2479,7 +3094,7 @@
      },
      {
       "id": "offering-206",
-      "number": "OFFERING 206",
+      "number": "OFFERING 263",
       "name": "Help Desk & User Support",
       "definition": "One place for users to get help, with agreed channels, hours and response targets. Tickets are tracked and reported so recurring issues become visible.",
       "scope": "Agree support channels and hours; Set response targets; Define escalation; Report on tickets",
@@ -2489,7 +3104,7 @@
      },
      {
       "id": "offering-207",
-      "number": "OFFERING 207",
+      "number": "OFFERING 264",
       "name": "Incident & Problem Management",
       "definition": "Triage and resolution of incidents in the agreed estate, with fixes tracked to closure. Root causes are recorded and recurring issues are raised for permanent fixes.",
       "scope": "Triage incidents; Track fixes to closure; Record root causes; Raise recurring problems",
@@ -2508,7 +3123,7 @@
     "offerings": [
      {
       "id": "offering-208",
-      "number": "OFFERING 208",
+      "number": "OFFERING 265",
       "name": "Server, Network & Storage Management",
       "definition": "Day-to-day administration of servers, networks and storage. Capacity is checked routinely and changes are recorded against the agreed scope.",
       "scope": "Routine administration; Capacity checks; Change records; Patch and maintenance windows",
@@ -2518,7 +3133,7 @@
      },
      {
       "id": "offering-209",
-      "number": "OFFERING 209",
+      "number": "OFFERING 266",
       "name": "Cloud Operations",
       "definition": "Operation of AWS, Azure or Google Cloud environments in scope. Cost and usage are reviewed regularly and optimisation actions are agreed and carried out.",
       "scope": "Operate agreed cloud environments; Review cost and usage; Agree optimisation actions; Report regularly",
@@ -2528,7 +3143,7 @@
      },
      {
       "id": "offering-210",
-      "number": "OFFERING 210",
+      "number": "OFFERING 267",
       "name": "Device & Endpoint Management",
       "definition": "Management of the laptops, desktops and mobile devices in scope, from enrolment to updates. Asset records are kept current.",
       "scope": "Device enrolment; Configuration and updates; Asset records; Joiner and leaver changes",
@@ -2547,7 +3162,7 @@
     "offerings": [
      {
       "id": "offering-211",
-      "number": "OFFERING 211",
+      "number": "OFFERING 268",
       "name": "Security Monitoring & Endpoint Protection",
       "definition": "Threat detection across the agreed estate with endpoint protection in place. Alerts are handled with your named escalation contacts.",
       "scope": "Threat detection on the agreed estate; Endpoint protection; Alert handling; Escalation to your contacts",
@@ -2557,7 +3172,7 @@
      },
      {
       "id": "offering-212",
-      "number": "OFFERING 212",
+      "number": "OFFERING 269",
       "name": "Backup & Disaster Recovery",
       "definition": "Automated backups for the systems that matter most, proven by restore tests. A documented recovery plan sets out how service is restored after a failure.",
       "scope": "Automated backups; Scheduled restore tests; Recovery plan; Priority systems agreed with you",
@@ -2567,7 +3182,7 @@
      },
      {
       "id": "offering-213",
-      "number": "OFFERING 213",
+      "number": "OFFERING 270",
       "name": "Compliance Support & Service Reporting",
       "definition": "Evidence and policy checks that support audits, alongside a regular service report against the agreed service levels.",
       "scope": "Collect audit evidence; Run policy checks; Report against service levels; Review with you regularly",
@@ -2595,7 +3210,7 @@
     "offerings": [
      {
       "id": "offering-214",
-      "number": "OFFERING 214",
+      "number": "OFFERING 271",
       "name": "Application Monitoring",
       "definition": "Health checks and alerting for the applications in scope, so issues are noticed before users report them. Alerts are routed to the support contacts agreed in the engagement.",
       "scope": "Agree applications in scope; Define health checks and alert thresholds; Route alerts to agreed contacts; Review alert noise regularly",
@@ -2605,7 +3220,7 @@
      },
      {
       "id": "offering-215",
-      "number": "OFFERING 215",
+      "number": "OFFERING 272",
       "name": "Emergency & Critical Issue Support",
       "definition": "An agreed path for critical incidents affecting a live application. The aim is a fix or workaround as quickly as possible, followed by a short note on what happened.",
       "scope": "Agree what counts as critical; Define contact and escalation path; Restore service with a fix or workaround; Record the incident",
@@ -2615,7 +3230,7 @@
      },
      {
       "id": "offering-216",
-      "number": "OFFERING 216",
+      "number": "OFFERING 273",
       "name": "Bug Fixing & Issue Resolution",
       "definition": "Reported defects are triaged, fixed and tested, then released through your agreed process. Fixes address the cause so the same issue does not keep returning.",
       "scope": "Triage reported defects; Reproduce and fix; Test the change; Release through your agreed process",
@@ -2634,7 +3249,7 @@
     "offerings": [
      {
       "id": "offering-217",
-      "number": "OFFERING 217",
+      "number": "OFFERING 274",
       "name": "Regular Updates & Minor Enhancements",
       "definition": "A scheduled release cycle for the small changes and improvements your team requests. Changes are planned, tested and shipped regularly instead of waiting for a large project.",
       "scope": "Collect and prioritise requests; Plan a release cadence; Build and test changes; Release on schedule",
@@ -2644,7 +3259,7 @@
      },
      {
       "id": "offering-218",
-      "number": "OFFERING 218",
+      "number": "OFFERING 275",
       "name": "Security Patching",
       "definition": "Security updates for the application and its dependencies, assessed for impact, tested and applied on an agreed cadence. Urgent vulnerabilities are handled outside the regular cycle when needed.",
       "scope": "Track security advisories; Assess impact on the application; Test updates; Apply on an agreed cadence",
@@ -2654,7 +3269,7 @@
      },
      {
       "id": "offering-219",
-      "number": "OFFERING 219",
+      "number": "OFFERING 276",
       "name": "Platform & Version Upgrades",
       "definition": "Planned upgrades of frameworks, runtimes and databases before they fall out of support. Each upgrade is tested and comes with a rollback plan.",
       "scope": "Review supported versions; Plan the upgrade path; Test in a staging environment; Prepare rollback",
@@ -2673,7 +3288,7 @@
     "offerings": [
      {
       "id": "offering-220",
-      "number": "OFFERING 220",
+      "number": "OFFERING 277",
       "name": "Performance Optimisation",
       "definition": "Profiling of slow areas in the application and a prioritised list of fixes. Changes are measured before and after so improvements are proven.",
       "scope": "Profile slow areas; Identify causes; Prioritise and apply fixes; Measure before and after",
@@ -2683,7 +3298,7 @@
      },
      {
       "id": "offering-221",
-      "number": "OFFERING 221",
+      "number": "OFFERING 278",
       "name": "Preventive Maintenance & Health Checks",
       "definition": "Periodic reviews of logs, capacity, backups and technical debt to find problems before they cause incidents. Each review ends with recommended actions.",
       "scope": "Review logs and errors; Check capacity and backups; Assess technical debt; Recommend actions",
@@ -2693,7 +3308,7 @@
      },
      {
       "id": "offering-222",
-      "number": "OFFERING 222",
+      "number": "OFFERING 279",
       "name": "Service Levels & Support Reporting",
       "definition": "Agreed response and resolution targets for support, with a regular report on tickets, trends and open risks.",
       "scope": "Agree response and resolution targets; Track tickets; Analyse trends; Report regularly",
@@ -2721,7 +3336,7 @@
     "offerings": [
      {
       "id": "offering-223",
-      "number": "OFFERING 223",
+      "number": "OFFERING 280",
       "name": "Operational Excellence Review",
       "definition": "A review of key operations with your leadership to find where time and money are lost today. Bottlenecks, cost drivers and quick wins are identified and ranked by value.",
       "scope": "Agree operations in scope; Map how work flows today; Identify bottlenecks and cost drivers; Rank quick wins and longer fixes",
@@ -2731,7 +3346,7 @@
      },
      {
       "id": "offering-224",
-      "number": "OFFERING 224",
+      "number": "OFFERING 281",
       "name": "Process Reengineering",
       "definition": "Redesign of processes that have grown around workarounds, approvals and manual handovers. Current and future states are mapped, and the workflow, BPM or system changes they need are defined.",
       "scope": "Map current processes; Design future-state workflows; Remove unnecessary approvals and handovers; Define BPM or system changes",
@@ -2741,7 +3356,7 @@
      },
      {
       "id": "offering-225",
-      "number": "OFFERING 225",
+      "number": "OFFERING 282",
       "name": "Technology & Systems Alignment",
       "definition": "An assessment of how ERP, CRM and other systems support the redesigned processes. Gaps are identified and the system changes required are set out.",
       "scope": "Review ERP, CRM and other systems; Match systems to new processes; Identify gaps; Plan required changes",
@@ -2760,7 +3375,7 @@
     "offerings": [
      {
       "id": "offering-226",
-      "number": "OFFERING 226",
+      "number": "OFFERING 283",
       "name": "Change Management",
       "definition": "A structured plan that helps people adopt a new way of working so it holds. It covers stakeholders, communications, training and the measures that show whether adoption is happening.",
       "scope": "Identify stakeholders and impacts; Plan communications; Plan training; Define adoption measures",
@@ -2770,7 +3385,7 @@
      },
      {
       "id": "offering-227",
-      "number": "OFFERING 227",
+      "number": "OFFERING 284",
       "name": "Organisation & Culture Change",
       "definition": "Redesign of roles, responsibilities and ways of working around the new processes, so the organisation supports the change rather than resisting it.",
       "scope": "Review current roles and responsibilities; Redesign around new processes; Define ways of working; Plan the transition",
@@ -2780,7 +3395,7 @@
      },
      {
       "id": "offering-228",
-      "number": "OFFERING 228",
+      "number": "OFFERING 285",
       "name": "Leadership Alignment",
       "definition": "Facilitated workshops that bring the leadership team to agreement on goals, priorities and decision rights before and during a transformation.",
       "scope": "Agree transformation goals; Set priorities; Clarify decision rights; Plan leadership checkpoints",
@@ -2799,7 +3414,7 @@
     "offerings": [
      {
       "id": "offering-229",
-      "number": "OFFERING 229",
+      "number": "OFFERING 286",
       "name": "Innovation & Growth Strategy",
       "definition": "Assessment of growth options such as new markets, services or operating models for value and fit. The options you choose to pursue get a plan.",
       "scope": "Identify growth options; Assess value and fit; Select options to pursue; Plan next steps",
@@ -2809,7 +3424,7 @@
      },
      {
       "id": "offering-230",
-      "number": "OFFERING 230",
+      "number": "OFFERING 287",
       "name": "Market Positioning",
       "definition": "Definition of a clear proposition and positioning for the markets and customers you are targeting, so offerings are easy to understand and choose.",
       "scope": "Define target markets and customers; Review competitors; Shape the proposition; Agree positioning",
@@ -2819,7 +3434,7 @@
      },
      {
       "id": "offering-231",
-      "number": "OFFERING 231",
+      "number": "OFFERING 288",
       "name": "Customer Journey & Service Design",
       "definition": "Mapping of customer journeys and redesign of services to remove friction at key moments, from first contact to ongoing support.",
       "scope": "Map customer journeys; Find friction at key moments; Redesign services; Plan improvements",

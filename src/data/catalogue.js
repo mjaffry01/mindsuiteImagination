@@ -27,6 +27,10 @@ families.forEach((family) => {
 });
 
 export const offeringById = new Map(offerings.map((o) => [o.id, o]));
+// Offerings folded into another one: saved interests and shared links that name the old id
+// open the offering that now covers it.
+const MERGED_INTO = { 'offering-168': 'offering-167', 'offering-175': 'offering-172' };
+for (const [from, to] of Object.entries(MERGED_INTO)) offeringById.set(from, offeringById.get(to));
 export const areaCount = families.reduce((sum, f) => sum + f.areas.length, 0);
 
 // Lower-case, strip Latin accents and Arabic vowel marks, keep Latin letters, digits and Arabic.

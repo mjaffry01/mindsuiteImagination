@@ -43,6 +43,14 @@ const FORMER_SLUGS = {
   'compliance-programs': 'offering-143',
   'digital-forensics': 'offering-152',
   'business-continuity': 'offering-154',
+  'business-process-discovery-blueprint': 'offering-157',
+  'workflow-testing-user-acceptance': 'offering-161',
+  'erp-data-migration-cutover': 'offering-167',
+  'erp-data-migration-reconciliation': 'offering-167',
+  'erp-integration-with-crm-commerce-pos-legacy-apps': 'offering-169',
+  'erp-support-maintenance': 'offering-174',
+  'erp-review-targeted-improvement': 'offering-172',
+  'erp-reporting-operational-dashboards': 'offering-176',
 };
 for (const [slug, id] of Object.entries(FORMER_SLUGS)) if (!OFFERING_BY_SLUG.has(slug)) OFFERING_BY_SLUG.set(slug, id);
 
