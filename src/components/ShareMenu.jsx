@@ -3,6 +3,7 @@ import { Check, FileDown, FileText, Link2, Linkedin, Mail, MessageCircle, MoreHo
 import { useT } from '../i18n/index.jsx';
 import { offeringUrl, sharedUrl } from '../hooks/useRoute.js';
 import useOfferingDocs from '../hooks/useOfferingDocs.js';
+import { track } from '../lib/telemetry.js';
 
 const enc = encodeURIComponent;
 
@@ -61,12 +62,14 @@ export default function ShareMenu({ offering, offerings, label, disabled = false
       field.remove();
     }
     setCopied(true);
+    track('shared', { channel: 'copy_link', offering: offering?.id });
     setTimeout(() => setCopied(false), 2000);
   };
 
   const nativeShare = async () => {
     try {
       await navigator.share({ title: subject, text, url });
+      track('shared', { channel: 'more_apps', offering: offering?.id });
       setOpen(false);
     } catch {}
   };
@@ -97,7 +100,10 @@ export default function ShareMenu({ offering, offerings, label, disabled = false
               className={`share-item sh-${key}`}
               href={href}
               {...(sameTab ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                setOpen(false);
+                track('shared', { channel: key, offering: offering?.id });
+              }}
             >
               <ChannelIcon aria-hidden="true" focusable="false" />
               {label}

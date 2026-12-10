@@ -210,7 +210,7 @@ function buildPages({ company, team, careers, privacy, catalogue }, site, deploy
   const privacyBlock = (b) => {
     if (b.p) return `<p>${esc(b.p)}</p>`;
     if (b.items) return `<ul>${b.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
-    if (b.storage) return `<ul>${privacy.STORAGE_ROWS.map((r) => `<li><strong>${esc(r.name)}</strong> (${esc(r.kind)}): ${esc(r.use)}</li>`).join('')}</ul>`;
+    if (b.storage) return `<ul>${privacy.storageRows(deployment).map((r) => `<li><strong>${esc(r.name)}</strong> (${esc(r.kind)}): ${esc(r.use)}</li>`).join('')}</ul>`;
     if (b.contact)
       return `<p>${esc(privacy.GRIEVANCE_OFFICER)}, MindSuite Informatics Private Limited, ${esc(contact.address.join(', '))}. <a href="mailto:${privacy.PRIVACY_EMAIL}">${privacy.PRIVACY_EMAIL}</a></p>`;
     return '';

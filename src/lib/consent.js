@@ -7,6 +7,9 @@ import { useSyncExternalStore } from 'react';
  * asks for them directly: their shortlist and their language (plus this choice itself).
  * Display preferences below are saved only after the visitor allows it; until then, and
  * after "Essential only", they last for the current visit and are forgotten afterwards.
+ *
+ * A second, separate choice: anonymous usage statistics (see telemetry.js). It is off until
+ * the visitor turns it on, and choices saved before it existed have no answer for it yet.
  */
 const CHOICE_KEY = 'mindsuite-consent-v1';
 const VERSION = 1;
@@ -37,9 +40,12 @@ const update = (next) => {
 
 const allowed = () => state.choice?.preferences === true;
 
-/** Saves the visitor's answer. Allowing keeps this visit's settings; refusing removes saved ones. */
-export function setConsent(preferences) {
-  const choice = { version: VERSION, preferences, date: new Date().toISOString() };
+/**
+ * Saves the visitor's answers. Allowing preferences keeps this visit's settings; refusing removes
+ * saved ones. `statistics` is the separate yes/no for anonymous usage statistics.
+ */
+export function setConsent(preferences, statistics = false) {
+  const choice = { version: VERSION, preferences, statistics: Boolean(statistics), date: new Date().toISOString() };
   try {
     localStorage.setItem(CHOICE_KEY, JSON.stringify(choice));
     for (const key of PREFERENCE_KEYS) {
@@ -55,6 +61,12 @@ export function setConsent(preferences) {
   } catch {}
   update({ choice, settingsOpen: false });
 }
+
+export const getConsentState = () => state;
+export const subscribeConsent = (fn) => {
+  listeners.add(fn);
+  return () => listeners.delete(fn);
+};
 
 export const openCookieSettings = () => update({ settingsOpen: true });
 export const closeCookieSettings = () => update({ settingsOpen: false });

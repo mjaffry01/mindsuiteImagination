@@ -28,7 +28,7 @@ const originOf = (url) => {
  * <style> block and inline colours; no script can be injected through them.
  */
 function contentSecurityPolicy(env) {
-  const connect = ["'self'", ...[env.VITE_ENQUIRY_URL, env.VITE_ASSISTANT_URL].map(originOf).filter(Boolean)];
+  const connect = ["'self'", ...[env.VITE_ENQUIRY_URL, env.VITE_ASSISTANT_URL, env.VITE_EVENTS_URL].map(originOf).filter(Boolean)];
   return [
     "default-src 'self'",
     "script-src 'self'",
@@ -95,7 +95,11 @@ function seoPages(env, site) {
       outDir = config.build.outDir;
     },
     async closeBundle() {
-      const deployment = { server: Boolean(env.VITE_ENQUIRY_URL), remoteGuide: Boolean(env.VITE_ASSISTANT_URL) };
+      const deployment = {
+        server: Boolean(env.VITE_ENQUIRY_URL),
+        remoteGuide: Boolean(env.VITE_ASSISTANT_URL),
+        statistics: Boolean(env.VITE_EVENTS_URL || env.VITE_ASSISTANT_URL),
+      };
       const count = await writeSeoPages({ root: process.cwd(), outDir, site, deployment });
       console.log(`  seo: wrote ${count} pages, sitemap.xml and robots.txt for ${site || 'the default site'}`);
     },

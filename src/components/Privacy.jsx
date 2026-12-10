@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { statisticsAvailable } from '../lib/telemetry.js';
 import { Cookie, Mail, MapPin, Trash2 } from 'lucide-react';
 import DotField from './DotField.jsx';
 import Globe from './Globe.jsx';
@@ -8,7 +9,7 @@ import {
   PRIVACY_EFFECTIVE,
   PRIVACY_EMAIL,
   PRIVACY_VERSION,
-  STORAGE_ROWS,
+  storageRows,
   privacySections,
 } from '../data/privacy.js';
 import { isBackendConfigured } from '../lib/enquiry.js';
@@ -16,7 +17,9 @@ import { clearSiteStorage, openCookieSettings, useConsent } from '../lib/consent
 import { useLanguage } from '../i18n/index.jsx';
 
 const LOCALES = { en: 'en-GB', ar: 'ar-SA-u-nu-latn', fr: 'fr-FR' };
-const sections = privacySections({ server: isBackendConfigured(), remoteGuide: Boolean(import.meta.env.VITE_ASSISTANT_URL) });
+const statistics = statisticsAvailable;
+const sections = privacySections({ server: isBackendConfigured(), remoteGuide: Boolean(import.meta.env.VITE_ASSISTANT_URL), statistics });
+const STORAGE_ROWS = storageRows({ statistics });
 
 /** Privacy and Cookies notice: what the site collects, why, and the visitor's choices. */
 export default function Privacy({ playing, onToggleMotion }) {
@@ -76,6 +79,8 @@ export default function Privacy({ playing, onToggleMotion }) {
               : choice.preferences
                 ? t('Right now: display choices are remembered.')
                 : t('Right now: only essentials are saved.')}
+            {statistics && choice && ' '}
+            {statistics && choice && (choice.statistics ? t('Anonymous usage statistics are on.') : t('Anonymous usage statistics are off.'))}
           </p>
           <button type="button" className="careers-btn primary" onClick={openCookieSettings}>
             <Cookie aria-hidden="true" /> {t('Cookie settings')}

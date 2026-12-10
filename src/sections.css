@@ -2045,6 +2045,12 @@ html.tour-open .assistant-pet, html.tour-open .expert, html.tour-open .interests
 .cookie-text p { margin: 0; font-size: 13.5px; color: #4c4a6b; }
 .cookie-text a { color: #5650a2; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .cookie-text .cookie-current { margin-top: 6px; font-size: 12.5px; color: #785da8; }
+.cookie-banner { max-height: calc(100dvh - 32px); overflow-y: auto; }
+.cookie-options { display: grid; gap: 8px; margin-top: 10px; }
+.cookie-options label { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border: 1px solid #e4e0f2; border-radius: 10px; background: #faf9fe; cursor: pointer; font-size: 12.5px; color: #4c4a6b; line-height: 1.45; }
+.cookie-options input { flex: none; width: 18px; height: 18px; margin: 1px 0 0; accent-color: #785da8; }
+.cookie-options strong { display: block; font-size: 13px; color: #2d2952; }
+.cookie-options label:focus-within { outline: 2px solid #54c9eb; outline-offset: 2px; }
 .cookie-actions { grid-column: 2; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
 .cookie-actions button {
   min-height: 44px; padding: 0 20px; border-radius: 10px; font: 600 14px 'Aller', Arial, Helvetica, sans-serif; cursor: pointer; transition: background .15s, border-color .15s;

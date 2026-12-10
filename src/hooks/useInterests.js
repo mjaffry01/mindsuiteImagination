@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { offeringById } from '../data/catalogue.js';
+import { track } from '../lib/telemetry.js';
 
 const STORAGE_KEY = 'mindsuite-interests-v1';
 
@@ -41,6 +42,7 @@ export default function useInterests() {
   const toggle = useCallback(
     (id) => {
       const adding = !current.current.has(id);
+      track(adding ? 'added_to_list' : 'removed_from_list', { offering: id });
       commit(
         (s) => (adding ? s.add(id) : s.delete(id), s),
         {
@@ -53,16 +55,24 @@ export default function useInterests() {
   );
 
   const add = useCallback(
-    (id) => commit((s) => s.add(id), { text: '{name} added to your enquiry.', vars: { name: offeringById.get(id).name } }),
+    (id) => {
+      track('added_to_list', { offering: id });
+      commit((s) => s.add(id), { text: '{name} added to your enquiry.', vars: { name: offeringById.get(id).name } });
+    },
     [commit]
   );
   const addMany = useCallback(
-    (ids) =>
-      commit((s) => (ids.forEach((id) => s.add(id)), s), { text: '{count} offerings added to your enquiry.', vars: { count: ids.length } }),
+    (ids) => {
+      ids.forEach((id) => track('added_to_list', { offering: id }));
+      commit((s) => (ids.forEach((id) => s.add(id)), s), { text: '{count} offerings added to your enquiry.', vars: { count: ids.length } });
+    },
     [commit]
   );
   const remove = useCallback(
-    (id) => commit((s) => (s.delete(id), s), { text: '{name} removed.', vars: { name: offeringById.get(id).name } }),
+    (id) => {
+      track('removed_from_list', { offering: id });
+      commit((s) => (s.delete(id), s), { text: '{name} removed.', vars: { name: offeringById.get(id).name } });
+    },
     [commit]
   );
   const clear = useCallback(() => commit(() => new Set(), 'Enquiry list cleared.'), [commit]);

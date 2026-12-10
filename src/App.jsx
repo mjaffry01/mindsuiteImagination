@@ -32,6 +32,7 @@ import { ensureCatalogue, useCatalogueDone } from './lib/catalogueStages.js';
 import { revealOffering } from './lib/offeringDetails.js';
 import { preferenceStorage } from './lib/consent.js';
 import CookieBanner from './components/CookieBanner.jsx';
+import { track } from './lib/telemetry.js';
 
 // Loaded on demand, so the first screen downloads only what it needs.
 const Careers = lazy(() => import('./components/Careers.jsx'));
@@ -83,6 +84,10 @@ export default function App() {
 
   // Keep the opening screen clear: the empty interests button appears once the visitor scrolls on.
   const route = useRoute();
+  // Anonymous statistics (only with the visitor's consent): one step per page opened.
+  useEffect(() => {
+    track('page_view');
+  }, [route.page, route.roleId]);
   // The Privacy page shows only the privacy address, in its footer and expert panel too.
   const pageEmail = route.page === 'privacy' ? PRIVACY_EMAIL : undefined;
   const [pastHero, setPastHero] = useState(false);
@@ -126,6 +131,7 @@ export default function App() {
   // Guided tour: starts from the top of the main page (from Careers it switches page first).
   const closeTour = useCallback(() => setTourOpen(false), []);
   const startTour = () => {
+    track('took_tour');
     setSearchOpen(false);
     setInterestsOpen(false);
     if (getRoute().page !== 'main') navigate('main');

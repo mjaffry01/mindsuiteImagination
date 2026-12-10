@@ -1,7 +1,15 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Icon from './Icon.jsx';
 import { focusTarget } from '../lib/focus.js';
-import { normalize, offeringById } from '../data/catalogue.js';
+import { inEnglish, normalize, offeringById } from '../data/catalogue.js';
+import { track } from '../lib/telemetry.js';
+
+// Anonymous statistics: a guide question is recorded by the family of its best match, never its text.
+const topicOf = (suggestions) => {
+  const o = offeringById.get(suggestions[0]?.id);
+  return o ? inEnglish(o.family).short : 'no match';
+};
+let voiceTracked = false;
 import { localAssistantReply } from '../data/matcher.js';
 import { Check, FileText, ChevronDown, Download, LocateFixed, Mic, RotateCcw, Square, Volume2, VolumeX } from 'lucide-react';
 import { useLanguage } from '../i18n/index.jsx';
@@ -437,6 +445,10 @@ export default function Assistant({ interests, onAdd }) {
     setPhase('listening');
     setVoiceNote('');
     try {
+      if (!voiceTracked) {
+        voiceTracked = true;
+        track('guide_voice', { used: true });
+      }
       recogniser.current = listen(live.current.lang, {
         onText: (text) => {
           setInput(text);
@@ -739,6 +751,7 @@ export default function Assistant({ interests, onAdd }) {
     setBusy(true);
     if (talkingRef.current) setPhase('thinking');
     const result = await sendOfferingEmail({ visitor: visitorRef.current, offeringIds: ids });
+    if (result.ok) track('guide_emailed_offerings', { offerings: ids });
     busyRef.current = false;
     setBusy(false);
     const names = ids.map((id) => offeringById.get(id)?.name).filter(Boolean).join(', ');
@@ -841,6 +854,7 @@ export default function Assistant({ interests, onAdd }) {
     try {
       sessionStorage.setItem(VISITOR_KEY, JSON.stringify(details));
     } catch {}
+    track('guide_details_given', { given: true });
     visitorRef.current = details; // used straight away, before the next render
     needsDetailsRef.current = false;
     setVisitor(details);
@@ -848,6 +862,7 @@ export default function Assistant({ interests, onAdd }) {
   };
 
   const toggle = (value) => {
+    if (value && !open) track('guide_opened');
     setOpen(value);
     requestAnimationFrame(() => (value ? inputRef.current : petRef.current)?.focus());
   };
@@ -975,6 +990,7 @@ export default function Assistant({ interests, onAdd }) {
           result = await response.json();
           if (!response.ok) throw new Error(result.error || 'Please try again.');
         } catch (error) {
+          track('error', { where: 'guide', code: error.name === 'TimeoutError' ? 'timeout' : 'ai_unavailable' });
           // Keep helping: answer from the catalogue and say why.
           result = {
             ...localAssistantReply(trimmed),
@@ -988,6 +1004,13 @@ export default function Assistant({ interests, onAdd }) {
         result = localAssistantReply(trimmed);
       }
       const suggestions = (result.suggestions || []).filter((s) => offeringById.has(s.id));
+      track('guide_asked', {
+        topic: topicOf(suggestions),
+        mode: REMOTE_URL && aiReady.current && !result.notice ? 'ai' : 'catalogue',
+        documents: result.sources?.length || 0,
+      });
+      if (suggestions.length) track('guide_suggested', { offerings: suggestions.map((s) => s.id) });
+      if (result.action?.type === 'emailed') track('guide_emailed_offerings', { offerings: result.action.offeringIds });
       update(pendingId, {
         text: result.message,
         vars: result.vars,
@@ -1003,6 +1026,7 @@ export default function Assistant({ interests, onAdd }) {
       }
       if (history.current.length > 10) history.current.splice(0, history.current.length - 10);
     } catch (error) {
+      track('error', { where: 'guide', code: 'failed' });
       const text =
         error.name === 'TimeoutError'
           ? 'I’m sorry, I couldn’t complete that request because the response took too long. Please try again.'
@@ -1220,6 +1244,7 @@ export default function Assistant({ interests, onAdd }) {
                       <a
                         href={`#${o.id}`}
                         onClick={() => {
+                          track('guide_clicked', { offering: o.id });
                           toggle(false);
                           focusTarget(o.id);
                         }}

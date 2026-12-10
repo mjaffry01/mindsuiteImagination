@@ -2,6 +2,10 @@ import { useState } from 'react';
 import logo from '../assets/logo.png';
 import { useLanguage } from '../i18n/index.jsx';
 import { printOfferings } from '../lib/offeringDocument.js';
+import { track } from '../lib/telemetry.js';
+
+const downloaded = (format, list) =>
+  track('downloaded', { format, offerings: list.length, offering: list.length === 1 ? list[0].id : undefined });
 import { offeringSlug, sharedUrl } from './useRoute.js';
 import { offerings as allOfferings } from '../data/catalogue.js';
 import { leaders, team } from '../data/team.js';
@@ -23,6 +27,7 @@ export default function useOfferingDocs() {
 
   const savePdf = (list) => {
     setFailed(false);
+    downloaded('pdf', list);
     printOfferings(list, { t, lang, dir, logoUrl: logo, stats: STATS, url: sharedUrl(list) }, fileBase(list)).catch(() => setFailed(true));
   };
 
@@ -37,6 +42,7 @@ export default function useOfferingDocs() {
       const link = Object.assign(document.createElement('a'), { href: url, download: `${fileBase(list)}.docx` });
       document.body.append(link);
       link.click();
+      downloaded('docx', list);
       link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 10000);
     } catch (err) {

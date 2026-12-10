@@ -5,6 +5,9 @@
  *   POST /api/conversation  a finished MindSuite Guide conversation → email to the team
  *   POST /api/offering-email  "send me the details of …" → email to the visitor (the AI guide
  *                             does this itself with a tool; this endpoint is for catalogue mode)
+ *   POST /api/events    anonymous visit steps from the website (only with the visitor's consent)
+ *                       → PostgreSQL (DATABASE_URL); see server/telemetry.js
+ *   GET  /stats         the visit statistics, behind STATS_PASSWORD (see server/telemetryStats.js)
  *   GET  /api/health    { ok, mode: "smtp" | "preview" }
  *   anything else       files from ../dist (when built), with index.html as the fallback
  *
@@ -24,6 +27,8 @@ import { loadKnowledge } from './knowledge.js';
 import { checkPhone } from '../src/lib/phone.js';
 import { offeringDetailsIndex, offeringDetailsMail } from './offeringEmail.js';
 import { DEFAULT_PRICES, createUsageBudget } from './usageBudget.js';
+import { createTelemetry } from './telemetry.js';
+import { statsAuthorized, statsOverview, statsSession } from './telemetryStats.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..');
@@ -83,6 +88,11 @@ const config = {
       cacheWrite: Number(env.ASSISTANT_PRICE_CACHE_WRITE) || DEFAULT_PRICES.cacheWrite,
     },
   },
+  // Anonymous visit statistics (PostgreSQL). Without DATABASE_URL, steps are accepted and discarded;
+  // without STATS_PASSWORD, the /stats pages are switched off.
+  telemetry: { databaseUrl: env.DATABASE_URL || '', statsPassword: env.STATS_PASSWORD || '' },
+  // A visit sends a small batch every few seconds while someone reads.
+  eventsRateLimit: { max: 300, windowMs: 15 * 60_000 },
   // Public website: offering links in emails point here.
   site: (env.SITE_URL || 'https://mjaffry01.github.io/mindsuiteImagination').replace(/\/$/, ''),
 };
@@ -97,6 +107,12 @@ for (const family of catalogue) {
   }
 }
 const offeringDetails = offeringDetailsIndex(catalogue);
+const familyNames = new Map(catalogue.map((f) => [f.id, f.name]));
+// Names for the stats pages: offering ids ("offering-12") and family ids ("family-5").
+const offeringName = (id) => offeringIndex.get(id)?.name || familyNames.get(id) || id;
+
+// ---------------------------------------------------------------- visit statistics
+const telemetry = await createTelemetry({ databaseUrl: config.telemetry.databaseUrl });
 
 // ---------------------------------------------------------------- mail transport
 const mode = config.smtp ? 'smtp' : 'preview';
@@ -398,6 +414,7 @@ function makeLimiter({ max, windowMs }) {
 const rateLimited = makeLimiter(config.rateLimit);
 const assistantLimited = makeLimiter(config.assistantRateLimit);
 const conversationLimited = makeLimiter(config.conversationRateLimit);
+const eventsLimited = makeLimiter(config.eventsRateLimit);
 const clientIp = (req) => (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket.remoteAddress;
 
 const offeringEmailLimited = makeLimiter(config.offeringEmailRateLimit);
@@ -524,7 +541,9 @@ function send(res, status, data, headers = {}) {
 
 function corsHeaders(req) {
   const origin = req.headers.origin;
-  if (!origin || !config.allowedOrigins.includes(origin)) return {};
+  // Same rule as originAllowed(): listed origins, plus the Vite dev server outside production.
+  const devSite = process.env.NODE_ENV !== 'production' && /^http:\/\/localhost:\d+$/.test(origin || '');
+  if (!origin || !(config.allowedOrigins.includes(origin) || devSite)) return {};
   return {
     'Access-Control-Allow-Origin': origin,
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
@@ -692,6 +711,46 @@ async function handleAssistant(req, res) {
   }
 }
 
+async function handleEvents(req, res) {
+  const cors = corsHeaders(req);
+  if (!originAllowed(req)) return send(res, 403, { error: 'Origin not allowed' }, cors);
+  const ip = clientIp(req);
+  if (eventsLimited(ip)) return send(res, 429, { error: 'Too many requests.' }, cors);
+  let body;
+  try {
+    body = await readJson(req, 64 * 1024);
+  } catch (err) {
+    return send(res, err.status || 400, { error: err.message }, cors);
+  }
+  try {
+    await telemetry.record(ip, body); // the IP address is used for the country lookup, never stored
+  } catch (err) {
+    console.error('[telemetry] could not save steps:', err.message);
+  }
+  // Always "done": a statistics problem must never show up for the visitor.
+  res.writeHead(204, cors);
+  res.end();
+}
+
+async function handleStats(req, res, pathname) {
+  if (!config.telemetry.statsPassword || !telemetry.db) return send(res, 404, { error: 'Not found' });
+  if (!statsAuthorized(req, config.telemetry.statsPassword)) {
+    res.writeHead(401, { 'WWW-Authenticate': 'Basic realm="MindSuite stats", charset="UTF-8"', 'Content-Type': 'text/plain' });
+    return res.end('Sign in to see the website statistics.');
+  }
+  const id = pathname.match(/^\/stats\/session\/([^/]+)$/)?.[1];
+  const html = id ? await statsSession(telemetry.db, id, offeringName) : pathname === '/stats' ? await statsOverview(telemetry.db, offeringName) : null;
+  if (!html) return send(res, 404, { error: 'Not found' });
+  res.writeHead(200, {
+    'Content-Type': 'text/html; charset=utf-8',
+    'Cache-Control': 'no-store',
+    'X-Robots-Tag': 'noindex, nofollow',
+    'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; frame-ancestors 'none'",
+    'Referrer-Policy': 'no-referrer',
+  });
+  res.end(html);
+}
+
 const server = createServer(async (req, res) => {
   const { pathname } = new URL(req.url, 'http://x');
   try {
@@ -727,6 +786,15 @@ const server = createServer(async (req, res) => {
       if (req.method === 'POST') return await handleOfferingEmail(req, res);
       return send(res, 405, { error: 'Method not allowed' }, { Allow: 'POST, OPTIONS' });
     }
+    if (pathname === '/api/events') {
+      if (req.method === 'OPTIONS') {
+        res.writeHead(204, corsHeaders(req));
+        return res.end();
+      }
+      if (req.method === 'POST') return await handleEvents(req, res);
+      return send(res, 405, { error: 'Method not allowed' }, { Allow: 'POST, OPTIONS' });
+    }
+    if (pathname === '/stats' || pathname.startsWith('/stats/')) return await handleStats(req, res, pathname);
     if (pathname === '/api/health') return send(res, 200, { ok: true, mode, auth: authMethod });
     if (pathname.startsWith('/api/')) return send(res, 404, { error: 'Not found' });
     return await serveStatic(req, res);
@@ -738,6 +806,9 @@ const server = createServer(async (req, res) => {
 
 server.listen(config.port, () => {
   console.log(`MindSuite server on http://localhost:${config.port}  (mail mode: ${mode})`);
+  console.log(
+    `Visit statistics: ${telemetry.enabled ? `on (PostgreSQL)${config.telemetry.statsPassword ? ', /stats is on' : ', /stats is off (no STATS_PASSWORD)'}` : 'off (no DATABASE_URL)'}`
+  );
   console.log(`Guide documents: ${knowledge ? `${knowledge.docs.length} documents, ${knowledge.passages} passages` : "none (run tools/build-knowledge.py)"}`);
   console.log(
     assistant.enabled

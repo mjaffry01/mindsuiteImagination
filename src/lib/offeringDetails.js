@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom';
 import { initialTargetId } from '../hooks/useRoute.js';
 import { offerings } from '../data/catalogue.js';
 import { ensureCatalogue } from './catalogueStages.js';
+import { track } from './telemetry.js';
 
 /**
  * Which offering cards are open. Cards start as name and business value, which keeps the page
@@ -29,13 +30,17 @@ const subscribe = (fn) => {
 
 export function toggleOfferingDetails(id) {
   const next = new Set(read());
-  if (!next.delete(id)) next.add(id);
+  if (!next.delete(id)) {
+    next.add(id);
+    track('opened_offering', { offering: id });
+  }
   publish(next);
 }
 
 /** Opens a card someone is being taken to, before the page scrolls there. */
 export function revealOffering(id) {
   if (!id?.startsWith('offering-') || read().has(id)) return;
+  track('opened_offering', { offering: id });
   flushSync(() => publish(new Set(read()).add(id)));
 }
 

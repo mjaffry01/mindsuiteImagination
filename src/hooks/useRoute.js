@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { families, inEnglish, offerings } from '../data/catalogue.js';
 import { smoothScrollTo } from '../lib/smoothScroll.js';
+import { track } from '../lib/telemetry.js';
 
 /**
  * Readable addresses, e.g. https://…/mindsuiteImagination/ai-for-business
@@ -98,8 +99,13 @@ export function navigate(page, roleId = null, { replace = false } = {}) {
 }
 
 /** Show a main-page section in the address without adding a history entry. */
+let lastFamily = null;
 export function showSection(slug) {
   if (current.page !== 'main') return;
+  // Anonymous statistics: which service family the visitor is reading (once per change).
+  const section = SLUG_TO_ID[slug];
+  if (section?.startsWith('family-') && section !== lastFamily) track('opened_family', { family: section });
+  if (section) lastFamily = section;
   const url = pathFor(slug);
   if (location.pathname + location.search + location.hash !== url) history.replaceState({ page: 'main' }, '', url);
 }

@@ -7,6 +7,7 @@ import PhoneInput from './PhoneInput.jsx';
 import { checkPhone, guessCountry } from '../lib/phone.js';
 import { useT } from '../i18n/index.jsx';
 import { pathFor } from '../hooks/useRoute.js';
+import { track } from '../lib/telemetry.js';
 import {
   CONTACT_METHODS,
   ENQUIRY_INBOX,
@@ -115,6 +116,19 @@ export function SearchDialog({ open, onClose, interests, onToggle, onAddMany, on
     (o) => !areas.size || areas.has(o.area.id)
   );
   const notAdded = results.filter((o) => !interests.has(o.id));
+
+  // Anonymous statistics: a search counts once the visitor pauses typing.
+  const lastSearch = useRef('');
+  useEffect(() => {
+    const words = query.trim().toLowerCase();
+    if (!open || words.length < 2 || words === lastSearch.current) return;
+    const timer = setTimeout(() => {
+      lastSearch.current = words;
+      track('searched', { words: words.slice(0, 60), results: results.length });
+    }, 1500);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, query]);
 
   useEffect(() => {
     if (!open) return;
@@ -541,6 +555,11 @@ export function InterestsDialog({ open, onClose, interests, onRemove, onClear, s
     if (open && step === 'form') requestAnimationFrame(() => firstFieldRef.current?.focus());
   }, [open, step]);
 
+  useEffect(() => {
+    if (open && step === 'form') track('opened_enquiry', { offerings: selected.length });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, step]);
+
   const set = (key) => (e) => {
     const value = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
     setForm((f) => ({ ...f, [key]: value }));
@@ -579,6 +598,7 @@ export function InterestsDialog({ open, onClose, interests, onRemove, onClear, s
     try {
       const { via } = await sendEnquiry(enquiry);
       setResult({ reference: enquiry.reference, via, offerings: selected.map((o) => o.name) });
+      track('sent_enquiry', { reference: enquiry.reference, offerings: selected.length });
       setStep('done');
       if (via === 'backend') {
         onClear();
@@ -586,6 +606,7 @@ export function InterestsDialog({ open, onClose, interests, onRemove, onClear, s
         setPreview(null);
       }
     } catch (err) {
+      track('error', { where: 'enquiry', code: String(err?.status || 'network') });
       setSendError(
         err?.status === 429
           ? t('You have sent several requests in a short time. Please wait a few minutes, or email {email}.', { email: ENQUIRY_INBOX })
